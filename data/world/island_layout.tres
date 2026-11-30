@@ -1,0 +1,1116 @@
+[gd_resource type="Resource" script_class="IslandLayout" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/content/island_layout.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+map_size = Vector2i(512, 512)
+spawn_cell = Vector2i(256, 416)
+land_polygon = PackedVector2Array(242, 47, 292, 52, 313, 91, 359, 110, 365, 159, 400, 186, 416, 244, 400, 301, 375, 325, 362, 374, 322, 401, 300, 422, 251, 423, 215, 421, 190, 410, 142, 394, 135, 350, 104, 321, 92, 263, 107, 224, 112, 172, 150, 149, 166, 102, 213, 83)
+shallow_polygon = PackedVector2Array(239, 43, 296, 48, 317, 87, 363, 106, 369, 155, 404, 182, 420, 244, 404, 305, 379, 329, 366, 378, 326, 405, 304, 426, 251, 427, 211, 425, 186, 414, 138, 398, 131, 354, 100, 325, 88, 263, 103, 220, 108, 168, 146, 145, 162, 98, 209, 79)
+walls = Array[Rect2i]([Rect2i(261, 412, 1, 7), Rect2i(262, 412, 4, 1), Rect2i(241, 402, 5, 2)])
+paths = Array[Rect2i]([Rect2i(254, 394, 3, 39), Rect2i(247, 408, 14, 3)])
+forest_trail = PackedVector2Array(255, 409, 251, 405, 243, 393, 233, 383, 223, 369, 215, 359, 204, 345, 195, 334, 192, 328)
+relay_trail = PackedVector2Array(255, 395, 256, 389, 256, 211, 352, 115)
+region_centers = { "潮白湾": Vector2i(256, 416), "棕榈林": Vector2i(192, 328), "旧渔村": Vector2i(384, 352), "芦苇湿地": Vector2i(112, 224), "赤石山脊": Vector2i(272, 224), "岬灯中继站": Vector2i(352, 112), "废采石场": Vector2i(128, 104), "黑潮入海口": Vector2i(416, 224) }
+listener_spawns = {"marsh_south": Vector2i(120, 236), "marsh_east": Vector2i(132, 248), "marsh_north": Vector2i(128, 216), "cave_resonance_01": Vector2i(69, 40), "cave_tidal_01": Vector2i(451, 460)}
+caller_spawns = {"caller_resonance_01": Vector2i(51,26), "caller_tidal_01": Vector2i(440,470), "caller_relay_night_01": Vector2i(333,108)}
+warden_spawns = {"warden_resonance_01": Vector2i(42,29)}
+deer_spawns = {"deer_east": Vector2i(228,341), "deer_north": Vector2i(221,306), "deer_clearing": Vector2i(174,296), "deer_west": Vector2i(167,337)}
+boar_spawns = {"forest_boar_01": Vector2i(188,322), "boar_north": Vector2i(202,302), "boar_ridge": Vector2i(276,240)}
+entities = Array[Dictionary]([{ "id": "cave_resonance_quarry_exit", "position": Vector2(392, 1032), "kind": "cave_exit", "name": "返回采石坑北侧岩口" }, { "id": "cave_resonance_archive_exit", "position": Vector2(1384, 488), "kind": "cave_exit", "name": "返回封存库" }, { "id": "cave_tidal_observation_exit", "position": Vector2(6792, 7128), "kind": "cave_exit", "name": "返回冲毁观察站" }, { "id": "cave_tidal_bay_exit", "position": Vector2(7816, 7688), "kind": "cave_exit", "name": "返回海湾后坡" }, { "id": "line_camp_ledger", "position": Vector2(4584,3176), "kind": "quest_site", "name": "巡线营 · 施工册" }, { "id": "maintenance_quarters_cabinet", "position": Vector2(5496,1912), "kind": "quest_site", "name": "维修宿舍 · 施工图柜" },{"id": "fish_anchor_south_01", "position": Vector2(4232, 6776), "kind": "fish_anchor", "name": "浅水捕鱼锚点"},
+{"id": "fish_anchor_south_02", "position": Vector2(4296, 6776), "kind": "fish_anchor", "name": "浅水捕鱼锚点"},
+{"id": "fish_anchor_south_03", "position": Vector2(4488, 6760), "kind": "fish_anchor", "name": "浅水捕鱼锚点"},
+{"id": "fish_anchor_south_04", "position": Vector2(4616, 6760), "kind": "fish_anchor", "name": "浅水捕鱼锚点"},
+{"id": "fish_anchor_east_01", "position": Vector2(6648, 3832), "kind": "fish_anchor", "name": "浅水捕鱼锚点"},
+{"id": "fish_anchor_east_02", "position": Vector2(6664, 3912), "kind": "fish_anchor", "name": "浅水捕鱼锚点"},
+{"id": "fish_anchor_east_03", "position": Vector2(6632, 4008), "kind": "fish_anchor", "name": "浅水捕鱼锚点"},
+{"id": "fish_anchor_east_04", "position": Vector2(6600, 4136), "kind": "fish_anchor", "name": "浅水捕鱼锚点"},
+{"id": "drift_south_01", "position": Vector2(4344, 6728), "kind": "gather", "name": "南岸漂流带 · 回收包"},
+{"id": "drift_south_02", "position": Vector2(4504, 6728), "kind": "gather", "name": "南岸漂流带 · 回收包"},
+{"id": "drift_east_01", "position": Vector2(6568, 3880), "kind": "gather", "name": "东岸漂流带 · 回收包"},
+{"id": "drift_east_02", "position": Vector2(6584, 4072), "kind": "gather", "name": "东岸漂流带 · 回收包"},
+{"id": "ridge_ore_01", "position": Vector2(4296, 3464), "kind": "gather", "name": "赤石山脊 · 露出矿脉"},
+{"id": "ridge_ore_02", "position": Vector2(4360, 3400), "kind": "gather", "name": "赤石山脊 · 露出矿脉"},
+{"id": "ridge_ore_03", "position": Vector2(4456, 3448), "kind": "gather", "name": "赤石山脊 · 露出矿脉"},
+{"id": "ridge_ore_04", "position": Vector2(4536, 3512), "kind": "gather", "name": "赤石山脊 · 露出矿脉"},
+{"id": "ridge_ore_05", "position": Vector2(4504, 3656), "kind": "gather", "name": "赤石山脊 · 硫质露头"},
+{"id": "ridge_ore_06", "position": Vector2(4376, 3720), "kind": "gather", "name": "赤石山脊 · 硫质露头"},
+{"id": "quarry_ore_01", "position": Vector2(2648, 2088), "kind": "gather", "name": "废采石场 · 露出矿脉"},
+{"id": "quarry_ore_02", "position": Vector2(2680, 1992), "kind": "gather", "name": "废采石场 · 露出矿脉"},
+{"id": "quarry_ore_03", "position": Vector2(2744, 1928), "kind": "gather", "name": "废采石场 · 露出矿脉"},
+{"id": "quarry_ore_04", "position": Vector2(2792, 2040), "kind": "gather", "name": "废采石场 · 露出矿脉"},
+{"id": "quarry_ore_05", "position": Vector2(2696, 2184), "kind": "gather", "name": "废采石场 · 露出矿脉"},
+{"id": "quarry_ore_06", "position": Vector2(2536, 2248), "kind": "gather", "name": "废采石场 · 露出矿脉"},
+{"id": "water_treatment_rack", "position": Vector2(6552, 3640), "kind": "quest_site", "name": "冲毁观察站 · 水处理架"},
+{"id": "ranger_cache", "position": Vector2(2968, 5112), "kind": "container", "name": "倒木坡 · 林务员埋箱"},
+{"id": "forest_grass_01", "position": Vector2(3384, 5608), "kind": "gather", "name": "林地长草"},
+{"id": "forest_grass_02", "position": Vector2(3336, 5544), "kind": "gather", "name": "林地长草"},
+{"id": "forest_grass_03", "position": Vector2(3288, 5480), "kind": "gather", "name": "林地长草"},
+{"id": "forest_grass_04", "position": Vector2(3240, 5416), "kind": "gather", "name": "林地长草"},
+{"id": "forest_grass_05", "position": Vector2(3208, 5352), "kind": "gather", "name": "林地长草"},
+{"id": "forest_grass_06", "position": Vector2(3160, 5288), "kind": "gather", "name": "林地长草"},
+{"id": "forest_grass_07", "position": Vector2(3112, 5240), "kind": "gather", "name": "林地长草"},
+{"id": "forest_grass_08", "position": Vector2(3064, 5208), "kind": "gather", "name": "林地长草"},
+{"id": "forest_grass_09", "position": Vector2(3032, 5160), "kind": "gather", "name": "林地长草"},
+{"id": "forest_grass_10", "position": Vector2(2984, 5128), "kind": "gather", "name": "林地长草"},
+{"id": "forest_grass_11", "position": Vector2(2936, 5160), "kind": "gather", "name": "林地长草"},
+{"id": "forest_grass_12", "position": Vector2(2904, 5208), "kind": "gather", "name": "林地长草"},
+{"id": "forest_herb_01", "position": Vector2(3352, 5528), "kind": "gather", "name": "花穗药草"},
+{"id": "forest_herb_02", "position": Vector2(3272, 5432), "kind": "gather", "name": "花穗药草"},
+{"id": "forest_herb_03", "position": Vector2(3176, 5336), "kind": "gather", "name": "花穗药草"},
+{"id": "forest_herb_04", "position": Vector2(3096, 5272), "kind": "gather", "name": "花穗药草"},
+{"id": "forest_herb_05", "position": Vector2(3000, 5176), "kind": "gather", "name": "花穗药草"},
+{"id": "forest_herb_06", "position": Vector2(2920, 5224), "kind": "gather", "name": "花穗药草"},
+{"id": "archive_z01_a", "position": Vector2(4072, 6616), "kind": "quest_site", "name": "搁浅船首 · 航行便笺"},
+{"id": "archive_z02_a", "position": Vector2(3016, 5192), "kind": "quest_site", "name": "林务小屋 · 林务员储备页"},
+{"id": "archive_z02_b", "position": Vector2(3224, 5368), "kind": "quest_site", "name": "旧炭场工具板 · 炭场值班条"},
+{"id": "archive_z03_b", "position": Vector2(5784, 5544), "kind": "quest_site", "name": "渔村诊所 · 医护交接单"},
+{"id": "archive_z04_b", "position": Vector2(1976, 3688), "kind": "quest_site", "name": "湿地泵房 · 水泵检修页"},
+{"id": "archive_z05_a", "position": Vector2(4312, 3544), "kind": "quest_site", "name": "山脊巡线营 · 巡线简图"},
+{"id": "archive_z05_b", "position": Vector2(4488, 3528), "kind": "quest_site", "name": "山腰仓 · 转运签收页"},
+{"id": "archive_z06_b", "position": Vector2(5560, 1928), "kind": "quest_site", "name": "中继站维修宿舍 · 停机指令"},
+{"id": "archive_z07_b", "position": Vector2(2520, 2056), "kind": "quest_site", "name": "采石场封存库终端 · 封存测量档"},
+{"id": "archive_z08_b", "position": Vector2(6536, 3816), "kind": "quest_site", "name": "搁浅浮台防水箱 · 航标接线记录"},
+{"id": "forest_berry_01", "position": Vector2(3464, 5640), "kind": "gather", "name": "林地浆果丛"},
+{"id": "forest_berry_02", "position": Vector2(3368, 5560), "kind": "gather", "name": "林地浆果丛"},
+{"id": "forest_berry_03", "position": Vector2(3272, 5464), "kind": "gather", "name": "林地浆果丛"},
+{"id": "forest_berry_04", "position": Vector2(3208, 5400), "kind": "gather", "name": "林地浆果丛"},
+{"id": "forest_berry_05", "position": Vector2(3128, 5320), "kind": "gather", "name": "林地浆果丛"},
+{"id": "forest_berry_06", "position": Vector2(3080, 5288), "kind": "gather", "name": "林地浆果丛"},
+{"id": "forest_berry_07", "position": Vector2(3176, 5208), "kind": "gather", "name": "林地浆果丛"},
+{"id": "forest_berry_08", "position": Vector2(3304, 5272), "kind": "gather", "name": "林地浆果丛"},
+{"id": "estuary_shellfish", "position": Vector2(6584, 4024), "kind": "gather", "name": "黑潮滩 · 潮间贝区"},
+{"id": "ridge_loose_stone", "position": Vector2(4408, 3560), "kind": "gather", "name": "山腰仓外 · 散石"},
+{"id": "rescue_buoy", "position": Vector2(6568, 3976), "kind": "quest_site", "name": "接应海湾 · 红白浮标"},
+{"id": "fishing_bow_chart", "position": Vector2(5768, 5432), "kind": "quest_site", "name": "渔具铺 · 木弓挂图"},
+{"id": "fishing_manual", "position": Vector2(5752, 5432), "kind": "quest_site", "name": "渔具铺 · 维修册"},
+{"id": "ridge_toolrack", "position": Vector2(4440, 3560), "kind": "quest_site", "name": "山腰仓 · 工具架"},
+{"id": "observation_table", "position": Vector2(6520, 3640), "kind": "quest_site", "name": "冲毁观察站 · 设备台"},
+{"id": "fishing_spares", "position": Vector2(5768, 5432), "kind": "container", "name": "渔具铺 · 废件箱"},
+{"id": "estuary_spares", "position": Vector2(6504, 3640), "kind": "container", "name": "冲毁观察站 · 机件箱"},
+{"id": "charcoal_shed", "position": Vector2(3192, 5384), "kind": "container", "name": "旧炭场 · 防潮料箱"},
+{"id": "relay_console", "position": Vector2(5640, 1848), "kind": "quest_site", "name": "岬灯中继站 · 机房控制台"},
+{"id": "village_dispatch", "position": Vector2(5848, 5480), "kind": "quest_site", "name": "旧渔村 · 调度记录"},
+{"id": "quarry_toolroom", "position": Vector2(2600, 2152), "kind": "quest_site", "name": "外洞工具间 · 校准台"},
+{"id": "marsh_monitor", "position": Vector2(1912, 3624), "kind": "quest_site", "name": "监测小屋 · 频段旋钮"},
+{"id": "forest_boar_01", "position": Vector2(3016, 5160), "kind": "boar", "name": "岩背野猪"}, {"id": "coast_crate_01", "position": Vector2(4120, 6664), "kind": "container", "name": "救生袋"}, {"id": "coast_wood_01", "position": Vector2(4088, 6648), "kind": "gather", "name": "干燥的枯木"}, {"id": "coast_fiber_01", "position": Vector2(4072, 6680), "kind": "gather", "name": "海岸纤维丛"}, {"id": "coast_marker_01", "position": Vector2(4104, 6616), "kind": "landmark", "name": "海岸路标"}, {"id": "coast_wall_crate_01", "position": Vector2(4200, 6664), "kind": "container", "name": "岩墙后的箱子"}, {"id": "coast_stone_01", "position": Vector2(4136, 6632), "kind": "gather", "name": "滩边碎石"}, {"id": "coast_clay_01", "position": Vector2(4088, 6712), "kind": "gather", "name": "湿黏土"}, {"id": "coast_shellfish_01", "position": Vector2(4136, 6728), "kind": "gather", "name": "岩缝贝群"}, {"id": "coast_creek", "position": Vector2(4056, 6616), "kind": "creek", "name": "淡水溪下游 · 生水"}, {"id": "coast_sea", "position": Vector2(4136, 6776), "kind": "sea", "name": "潮白湾海岸 · 海水"}, {"id": "palm_creek", "position": Vector2(3080, 5256), "kind": "creek", "name": "棕榈林淡水溪 · 生水"},
+{"id": "palm_tree_01", "position": Vector2(3240, 5528), "kind": "tree", "name": "棕榈树"},
+{"id": "palm_tree_02", "position": Vector2(3128, 5320), "kind": "tree", "name": "棕榈树"},
+{"id": "palm_tree_03", "position": Vector2(3064, 5432), "kind": "tree", "name": "棕榈树"},
+{"id": "palm_tree_04", "position": Vector2(3016, 5272), "kind": "tree", "name": "棕榈树"},
+{"id": "palm_tree_05", "position": Vector2(2952, 5336), "kind": "tree", "name": "棕榈树"},
+{"id": "palm_tree_06", "position": Vector2(2904, 5128), "kind": "tree", "name": "棕榈树"},
+{"id": "palm_tree_07", "position": Vector2(3032, 5080), "kind": "tree", "name": "棕榈树"},
+{"id": "palm_tree_08", "position": Vector2(3208, 5144), "kind": "tree", "name": "棕榈树"},
+{"id": "palm_tree_09", "position": Vector2(3176, 5208), "kind": "tree", "name": "棕榈树"},
+{"id": "palm_tree_10", "position": Vector2(3272, 5336), "kind": "tree", "name": "棕榈树"},
+{"id": "palm_tree_11", "position": Vector2(3320, 5416), "kind": "tree", "name": "棕榈树"},
+{"id": "palm_tree_12", "position": Vector2(2968, 5448), "kind": "tree", "name": "棕榈树"},
+{"id": "palm_tree_13", "position": Vector2(3992, 6504), "kind": "tree", "name": "棕榈树"},
+{"id": "palm_tree_14", "position": Vector2(3704, 6104), "kind": "tree", "name": "棕榈树"},
+{"id": "palm_tree_15", "position": Vector2(3480, 5768), "kind": "tree", "name": "棕榈树"},
+{"id": "charcoal_toolboard", "position": Vector2(3224, 5384), "kind": "quest_site", "name": "旧炭场 · 烟熏工具板"},
+{"id": "east_dock_box", "position": Vector2(5912, 5448), "kind": "quest_site", "name": "东码头 · 渔工图纸箱"},
+{"id": "clinic_cabinet", "position": Vector2(5784, 5528), "kind": "container", "name": "渔村诊所 · 药柜"},
+{"id": "clinic_reward_cache", "position": Vector2(5800, 5544), "kind": "container", "name": "渔村诊所 · 医疗交接缓存"},
+{"id": "sealed_medicine_shelf", "position": Vector2(2536, 2056), "kind": "container", "name": "封存库 · 医药架"},
+{
+"id": "poi_z01_01",
+"kind": "interest",
+"name": "搁浅船首",
+"position": Vector2(3976, 6488)
+}, {
+"id": "supply_z01_01_01",
+"kind": "container",
+"name": "搁浅船首 · 周转箱",
+"position": Vector2(3928, 6520)
+}, {
+"id": "supply_z01_01_02",
+"kind": "container",
+"name": "搁浅船首 · 防潮柜",
+"position": Vector2(4024, 6520)
+}, {
+"id": "supply_z01_01_03",
+"kind": "container",
+"name": "搁浅船首 · 绑扎袋",
+"position": Vector2(3976, 6552)
+}, {
+"id": "poi_z01_02",
+"kind": "interest",
+"name": "救生滩",
+"position": Vector2(4104, 6664)
+}, {
+"id": "supply_z01_02_02",
+"kind": "container",
+"name": "救生滩 · 防潮柜",
+"position": Vector2(4152, 6696)
+}, {
+"id": "supply_z01_02_03",
+"kind": "container",
+"name": "救生滩 · 绑扎袋",
+"position": Vector2(4104, 6728)
+}, {
+"id": "poi_z01_03",
+"kind": "interest",
+"name": "破堤水洼",
+"position": Vector2(4232, 6664)
+}, {
+"id": "supply_z01_03_02",
+"kind": "container",
+"name": "破堤水洼 · 防潮柜",
+"position": Vector2(4280, 6696)
+}, {
+"id": "supply_z01_03_03",
+"kind": "container",
+"name": "破堤水洼 · 绑扎袋",
+"position": Vector2(4232, 6728)
+}, {
+"id": "poi_z01_04",
+"kind": "interest",
+"name": "南岸漂流带",
+"position": Vector2(4472, 6728)
+}, {
+"id": "supply_z01_04_01",
+"kind": "container",
+"name": "南岸漂流带 · 周转箱",
+"position": Vector2(4424, 6760)
+}, {
+"id": "supply_z01_04_02",
+"kind": "container",
+"name": "南岸漂流带 · 防潮柜",
+"position": Vector2(4520, 6760)
+}, {
+"id": "supply_z01_04_03",
+"kind": "container",
+"name": "南岸漂流带 · 绑扎袋",
+"position": Vector2(4472, 6792)
+}, {
+"id": "poi_z02_01",
+"kind": "interest",
+"name": "淡水溪",
+"position": Vector2(3064, 5240)
+}, {
+"id": "supply_z02_01_01",
+"kind": "container",
+"name": "淡水溪 · 周转箱",
+"position": Vector2(3000, 5256)
+}, {
+"id": "supply_z02_01_02",
+"kind": "container",
+"name": "淡水溪 · 防潮柜",
+"position": Vector2(3112, 5272)
+}, {
+"id": "supply_z02_01_03",
+"kind": "container",
+"name": "淡水溪 · 绑扎袋",
+"position": Vector2(3064, 5304)
+}, {
+"id": "poi_z02_02",
+"kind": "interest",
+"name": "林务小屋",
+"position": Vector2(3032, 5192)
+}, {
+"id": "supply_z02_02_01",
+"kind": "container",
+"name": "林务小屋 · 周转箱",
+"position": Vector2(2968, 5208)
+}, {
+"id": "supply_z02_02_02",
+"kind": "container",
+"name": "林务小屋 · 防潮柜",
+"position": Vector2(3048, 5192)
+}, {
+"id": "supply_z02_02_03",
+"kind": "container",
+"name": "林务小屋 · 绑扎袋",
+"position": Vector2(3016, 5240)
+}, {
+"id": "poi_z02_03",
+"kind": "interest",
+"name": "倒木坡",
+"position": Vector2(2952, 5096)
+}, {
+"id": "supply_z02_03_02",
+"kind": "container",
+"name": "倒木坡 · 防潮柜",
+"position": Vector2(3000, 5128)
+}, {
+"id": "supply_z02_03_03",
+"kind": "container",
+"name": "倒木坡 · 绑扎袋",
+"position": Vector2(2952, 5160)
+}, {
+"id": "poi_z02_04",
+"kind": "interest",
+"name": "旧炭场",
+"position": Vector2(3208, 5368)
+}, {
+"id": "supply_z02_04_02",
+"kind": "container",
+"name": "旧炭场 · 防潮柜",
+"position": Vector2(3256, 5400)
+}, {
+"id": "supply_z02_04_03",
+"kind": "container",
+"name": "旧炭场 · 绑扎袋",
+"position": Vector2(3208, 5432)
+}, {
+"id": "poi_z03_01",
+"kind": "interest",
+"name": "渔具铺",
+"position": Vector2(5752, 5416)
+}, {
+"id": "supply_z03_01_02",
+"kind": "container",
+"name": "渔具铺 · 防潮柜",
+"position": Vector2(5784, 5448)
+}, {
+"id": "supply_z03_01_03",
+"kind": "container",
+"name": "渔具铺 · 绑扎袋",
+"position": Vector2(5736, 5480)
+}, {
+"id": "poi_z03_02",
+"kind": "interest",
+"name": "诊所",
+"position": Vector2(5768, 5560)
+}, {
+"id": "supply_z03_02_03",
+"kind": "container",
+"name": "诊所 · 绑扎袋",
+"position": Vector2(5784, 5624)
+}, {
+"id": "poi_z03_03",
+"kind": "interest",
+"name": "调度屋",
+"position": Vector2(5864, 5448)
+}, {
+"id": "supply_z03_03_01",
+"kind": "container",
+"name": "调度屋 · 周转箱",
+"position": Vector2(5784, 5496)
+}, {
+"id": "supply_z03_03_02",
+"kind": "container",
+"name": "调度屋 · 防潮柜",
+"position": Vector2(5880, 5496)
+}, {
+"id": "supply_z03_03_03",
+"kind": "container",
+"name": "调度屋 · 绑扎袋",
+"position": Vector2(5832, 5528)
+}, {
+"id": "poi_z03_04",
+"kind": "interest",
+"name": "东码头",
+"position": Vector2(5896, 5432)
+}, {
+"id": "supply_z03_04_01",
+"kind": "container",
+"name": "东码头 · 周转箱",
+"position": Vector2(5848, 5464)
+}, {
+"id": "supply_z03_04_02",
+"kind": "container",
+"name": "东码头 · 防潮柜",
+"position": Vector2(5944, 5464)
+}, {
+"id": "supply_z03_04_03",
+"kind": "container",
+"name": "东码头 · 绑扎袋",
+"position": Vector2(5896, 5496)
+}, {
+"id": "poi_z04_01",
+"kind": "interest",
+"name": "泵房",
+"position": Vector2(1976, 3704)
+}, {
+"id": "supply_z04_01_01",
+"kind": "container",
+"name": "泵房 · 周转箱",
+"position": Vector2(1752, 3560)
+}, {
+"id": "supply_z04_01_02",
+"kind": "container",
+"name": "泵房 · 防潮柜",
+"position": Vector2(1848, 3560)
+}, {
+"id": "supply_z04_01_03",
+"kind": "container",
+"name": "泵房 · 绑扎袋",
+"position": Vector2(1800, 3592)
+}, {
+"id": "poi_z04_02",
+"kind": "interest",
+"name": "芦苇栈道",
+"position": Vector2(1912, 3784)
+}, {
+"id": "supply_z04_02_01",
+"kind": "container",
+"name": "芦苇栈道 · 周转箱",
+"position": Vector2(1864, 3816)
+}, {
+"id": "supply_z04_02_02",
+"kind": "container",
+"name": "芦苇栈道 · 防潮柜",
+"position": Vector2(1960, 3816)
+}, {
+"id": "supply_z04_02_03",
+"kind": "container",
+"name": "芦苇栈道 · 绑扎袋",
+"position": Vector2(1912, 3848)
+}, {
+"id": "poi_z04_03",
+"kind": "interest",
+"name": "监测小屋",
+"position": Vector2(1880, 3592)
+}, {
+"id": "supply_z04_03_01",
+"kind": "container",
+"name": "监测小屋 · 周转箱",
+"position": Vector2(1848, 3640)
+}, {
+"id": "supply_z04_03_02",
+"kind": "container",
+"name": "监测小屋 · 防潮柜",
+"position": Vector2(1944, 3640)
+}, {
+"id": "supply_z04_03_03",
+"kind": "container",
+"name": "监测小屋 · 绑扎袋",
+"position": Vector2(1896, 3672)
+}, {
+"id": "poi_z04_04",
+"kind": "interest",
+"name": "淤泥渡口",
+"position": Vector2(1816, 3912)
+}, {
+"id": "supply_z04_04_01",
+"kind": "container",
+"name": "淤泥渡口 · 周转箱",
+"position": Vector2(1768, 3944)
+}, {
+"id": "supply_z04_04_02",
+"kind": "container",
+"name": "淤泥渡口 · 防潮柜",
+"position": Vector2(1864, 3944)
+}, {
+"id": "supply_z04_04_03",
+"kind": "container",
+"name": "淤泥渡口 · 绑扎袋",
+"position": Vector2(1816, 3976)
+}, {
+"id": "poi_z05_01",
+"kind": "interest",
+"name": "崩落公路",
+"position": Vector2(4136, 3784)
+}, {
+"id": "supply_z05_01_01",
+"kind": "container",
+"name": "崩落公路 · 周转箱",
+"position": Vector2(4088, 3816)
+}, {
+"id": "supply_z05_01_02",
+"kind": "container",
+"name": "崩落公路 · 防潮柜",
+"position": Vector2(4184, 3816)
+}, {
+"id": "supply_z05_01_03",
+"kind": "container",
+"name": "崩落公路 · 绑扎袋",
+"position": Vector2(4136, 3848)
+}, {
+"id": "poi_z05_02",
+"kind": "interest",
+"name": "石脊眺台",
+"position": Vector2(4456, 3416)
+}, {
+"id": "supply_z05_02_01",
+"kind": "container",
+"name": "石脊眺台 · 周转箱",
+"position": Vector2(4408, 3448)
+}, {
+"id": "supply_z05_02_02",
+"kind": "container",
+"name": "石脊眺台 · 防潮柜",
+"position": Vector2(4504, 3448)
+}, {
+"id": "supply_z05_02_03",
+"kind": "container",
+"name": "石脊眺台 · 绑扎袋",
+"position": Vector2(4456, 3480)
+}, {
+"id": "poi_z05_03",
+"kind": "interest",
+"name": "巡线营",
+"position": Vector2(4568, 3160)
+}, {
+"id": "supply_z05_03_01",
+"kind": "container",
+"name": "巡线营 · 周转箱",
+"position": Vector2(4520, 3192)
+}, {
+"id": "supply_z05_03_02",
+"kind": "container",
+"name": "巡线营 · 防潮柜",
+"position": Vector2(4616, 3192)
+}, {
+"id": "supply_z05_03_03",
+"kind": "container",
+"name": "巡线营 · 绑扎袋",
+"position": Vector2(4568, 3224)
+}, {
+"id": "poi_z05_04",
+"kind": "interest",
+"name": "山腰仓",
+"position": Vector2(4440, 3544)
+}, {
+"id": "supply_z05_04_01",
+"kind": "container",
+"name": "山腰仓 · 周转箱",
+"position": Vector2(4376, 3576)
+}, {
+"id": "supply_z05_04_02",
+"kind": "container",
+"name": "山腰仓 · 防潮柜",
+"position": Vector2(4472, 3576)
+}, {
+"id": "supply_z05_04_03",
+"kind": "container",
+"name": "山腰仓 · 绑扎袋",
+"position": Vector2(4424, 3608)
+}, {
+"id": "poi_z06_01",
+"kind": "interest",
+"name": "中继塔",
+"position": Vector2(5624, 1800)
+}, {
+"id": "supply_z06_01_01",
+"kind": "container",
+"name": "中继塔 · 周转箱",
+"position": Vector2(5576, 1832)
+}, {
+"id": "supply_z06_01_02",
+"kind": "container",
+"name": "中继塔 · 防潮柜",
+"position": Vector2(5672, 1832)
+}, {
+"id": "supply_z06_01_03",
+"kind": "container",
+"name": "中继塔 · 绑扎袋",
+"position": Vector2(5624, 1864)
+}, {
+"id": "poi_z06_02",
+"kind": "interest",
+"name": "机房",
+"position": Vector2(5640, 1832)
+}, {
+"id": "supply_z06_02_01",
+"kind": "container",
+"name": "机房 · 周转箱",
+"position": Vector2(5592, 1896)
+}, {
+"id": "supply_z06_02_02",
+"kind": "container",
+"name": "机房 · 防潮柜",
+"position": Vector2(5688, 1896)
+}, {
+"id": "supply_z06_02_03",
+"kind": "container",
+"name": "机房 · 绑扎袋",
+"position": Vector2(5640, 1928)
+}, {
+"id": "poi_z06_03",
+"kind": "interest",
+"name": "维修宿舍",
+"position": Vector2(5496, 1896)
+}, {
+"id": "supply_z06_03_01",
+"kind": "container",
+"name": "维修宿舍 · 周转箱",
+"position": Vector2(5432, 1928)
+}, {
+"id": "supply_z06_03_02",
+"kind": "container",
+"name": "维修宿舍 · 防潮柜",
+"position": Vector2(5528, 1928)
+}, {
+"id": "supply_z06_03_03",
+"kind": "container",
+"name": "维修宿舍 · 绑扎袋",
+"position": Vector2(5480, 1960)
+}, {
+"id": "poi_z06_04",
+"kind": "interest",
+"name": "北坡缆道",
+"position": Vector2(5416, 1656)
+}, {
+"id": "supply_z06_04_01",
+"kind": "container",
+"name": "北坡缆道 · 周转箱",
+"position": Vector2(5368, 1688)
+}, {
+"id": "supply_z06_04_02",
+"kind": "container",
+"name": "北坡缆道 · 防潮柜",
+"position": Vector2(5464, 1688)
+}, {
+"id": "supply_z06_04_03",
+"kind": "container",
+"name": "北坡缆道 · 绑扎袋",
+"position": Vector2(5416, 1720)
+}, {
+"id": "poi_z07_01",
+"kind": "interest",
+"name": "采石坑",
+"position": Vector2(2648, 2024)
+}, {
+"id": "supply_z07_01_01",
+"kind": "container",
+"name": "采石坑 · 周转箱",
+"position": Vector2(2600, 2056)
+}, {
+"id": "supply_z07_01_02",
+"kind": "container",
+"name": "采石坑 · 防潮柜",
+"position": Vector2(2696, 2056)
+}, {
+"id": "supply_z07_01_03",
+"kind": "container",
+"name": "采石坑 · 绑扎袋",
+"position": Vector2(2632, 2072)
+}, {
+"id": "poi_z07_02",
+"kind": "interest",
+"name": "外洞工具间",
+"position": Vector2(2600, 2184)
+}, {
+"id": "supply_z07_02_01",
+"kind": "container",
+"name": "外洞工具间 · 周转箱",
+"position": Vector2(2536, 2168)
+}, {
+"id": "supply_z07_02_02",
+"kind": "container",
+"name": "外洞工具间 · 防潮柜",
+"position": Vector2(2632, 2168)
+}, {
+"id": "supply_z07_02_03",
+"kind": "container",
+"name": "外洞工具间 · 绑扎袋",
+"position": Vector2(2584, 2200)
+}, {
+"id": "poi_z07_03",
+"kind": "interest",
+"name": "共振洞道",
+"position": Vector2(2744, 1912)
+}, {
+"id": "supply_z07_03_01",
+"kind": "container",
+"name": "共振洞道 · 周转箱",
+"position": Vector2(2696, 1944)
+}, {
+"id": "supply_z07_03_02",
+"kind": "container",
+"name": "共振洞道 · 防潮柜",
+"position": Vector2(2792, 1944)
+}, {
+"id": "supply_z07_03_03",
+"kind": "container",
+"name": "共振洞道 · 绑扎袋",
+"position": Vector2(2744, 1976)
+}, {
+"id": "poi_z07_04",
+"kind": "interest",
+"name": "封存库",
+"position": Vector2(2568, 2088)
+}, {
+"id": "supply_z07_04_02",
+"kind": "container",
+"name": "封存库 · 防潮柜",
+"position": Vector2(2568, 2072)
+}, {
+"id": "supply_z07_04_03",
+"kind": "container",
+"name": "封存库 · 绑扎袋",
+"position": Vector2(2520, 2104)
+}, {
+"id": "poi_z08_01",
+"kind": "interest",
+"name": "冲毁观察站",
+"position": Vector2(6520, 3624)
+}, {
+"id": "supply_z08_01_02",
+"kind": "container",
+"name": "冲毁观察站 · 防潮柜",
+"position": Vector2(6552, 3656)
+}, {
+"id": "supply_z08_01_03",
+"kind": "container",
+"name": "冲毁观察站 · 绑扎袋",
+"position": Vector2(6504, 3688)
+}, {
+"id": "poi_z08_02",
+"kind": "interest",
+"name": "搁浅浮台",
+"position": Vector2(6584, 3752)
+}, {
+"id": "supply_z08_02_01",
+"kind": "container",
+"name": "搁浅浮台 · 周转箱",
+"position": Vector2(6536, 3784)
+}, {
+"id": "supply_z08_02_02",
+"kind": "container",
+"name": "搁浅浮台 · 防潮柜",
+"position": Vector2(6632, 3784)
+}, {
+"id": "supply_z08_02_03",
+"kind": "container",
+"name": "搁浅浮台 · 绑扎袋",
+"position": Vector2(6584, 3816)
+}, {
+"id": "poi_z08_03",
+"kind": "interest",
+"name": "接应海湾",
+"position": Vector2(6552, 3960)
+}, {
+"id": "supply_z08_03_01",
+"kind": "container",
+"name": "接应海湾 · 周转箱",
+"position": Vector2(6504, 3992)
+}, {
+"id": "supply_z08_03_02",
+"kind": "container",
+"name": "接应海湾 · 防潮柜",
+"position": Vector2(6600, 3992)
+}, {
+"id": "supply_z08_03_03",
+"kind": "container",
+"name": "接应海湾 · 绑扎袋",
+"position": Vector2(6552, 4024)
+}, {
+"id": "poi_z08_04",
+"kind": "interest",
+"name": "潮声洞道",
+"position": Vector2(6472, 4024)
+}, {
+"id": "supply_z08_04_01",
+"kind": "container",
+"name": "潮声洞道 · 周转箱",
+"position": Vector2(6424, 4056)
+}, {
+"id": "supply_z08_04_02",
+"kind": "container",
+"name": "潮声洞道 · 防潮柜",
+"position": Vector2(6520, 4056)
+}, {
+"id": "supply_z08_04_03",
+"kind": "container",
+"name": "潮声洞道 · 绑扎袋",
+"position": Vector2(6472, 4088)
+}])
+points_of_interest = Array[Dictionary]([{
+"containers": ["supply_z01_01_01", "supply_z01_01_02", "supply_z01_01_03"],
+"description": "船首搁在最高水线之上。残存航行便笺就在附近；往东南走能回到救生滩，沿旧维护道向北可进内陆。",
+"id": "poi_z01_01",
+"name": "搁浅船首",
+&"position": Vector2(3976, 6488),
+"region": "潮白湾",
+"style": 0
+}, {
+"containers": ["coast_crate_01", "supply_z01_02_02", "supply_z01_02_03"],
+"description": "救生箱留有小刀、绷带和海图。先备清水与篝火，再向西北棕榈林找长期食源；不要把海水直接当饮水。",
+"id": "poi_z01_02",
+"name": "救生滩",
+&"position": Vector2(4104, 6664),
+"region": "潮白湾",
+"style": 1
+}, {
+"containers": ["coast_wall_crate_01", "supply_z01_03_02", "supply_z01_03_03"],
+"description": "旧堤的岩墙还在，补给箱在堤内。绕墙口进去，别隔着岩石翻找；沿北侧土路可以回到维护道。",
+"id": "poi_z01_03",
+"name": "破堤水洼",
+&"position": Vector2(4232, 6664),
+"region": "潮白湾",
+"style": 2
+}, {
+"containers": ["supply_z01_04_01", "supply_z01_04_02", "supply_z01_04_03"],
+"description": "岸上留下木料和绑扎物。低潮可采贝，南岸两个回收包每两日重新积聚；固定箱中的物资不会自动补回。",
+"id": "poi_z01_04",
+"name": "南岸漂流带",
+&"position": Vector2(4472, 6728),
+"region": "潮白湾",
+"style": 3
+}, {
+"containers": ["supply_z02_01_01", "supply_z02_01_02", "supply_z02_01_03"],
+"description": "林道终点附近有淡水溪。溪水仍需煮沸，带上容器回营；林地浆果、药草和纤维可以反复采集。",
+"id": "poi_z02_01",
+"name": "淡水溪",
+&"position": Vector2(3064, 5240),
+"region": "棕榈林",
+"style": 4
+}, {
+"containers": ["supply_z02_02_01", "supply_z02_02_02", "supply_z02_02_03"],
+"description": "小屋旁的储备页指向西南倒木坡。这里能补布、绳与种子；定居前找一块远离树干的平地。",
+"id": "poi_z02_02",
+"name": "林务小屋",
+&"position": Vector2(3032, 5192),
+"region": "棕榈林",
+"style": 5
+}, {
+"containers": ["ranger_cache", "supply_z02_03_02", "supply_z02_03_03"],
+"description": "倒木下的埋箱存有种子和木弓图样。野猪也会经过这一带；回营前留出携带木料和猎获的余量。",
+"id": "poi_z02_03",
+"name": "倒木坡",
+&"position": Vector2(2952, 5096),
+"region": "棕榈林",
+"style": 6
+}, {
+"containers": ["charcoal_shed", "supply_z02_04_02", "supply_z02_04_03"],
+"description": "防潮箱里留有木炭，工具板记着烟熏架做法。烟熏需要盐和木料，适合把多余猎获保存到远行时。",
+"id": "poi_z02_04",
+"name": "旧炭场",
+&"position": Vector2(3208, 5368),
+"region": "棕榈林",
+"style": 7
+}, {
+"containers": ["fishing_spares", "supply_z03_01_02", "supply_z03_01_03"],
+"description": "维修册和木弓挂图还在铺边。废件箱能供应修理台的第一批零件；东侧调度屋留下撤离路线。",
+"id": "poi_z03_01",
+"name": "渔具铺",
+&"position": Vector2(5752, 5416),
+"region": "旧渔村",
+"style": 8
+}, {
+"containers": ["clinic_cabinet", "clinic_reward_cache", "supply_z03_02_03"],
+"description": "诊所药柜可取绷带与抗感染药。读完这里和山腰仓的两份交接单，才能领到另一个医疗缓存。",
+"id": "poi_z03_02",
+"name": "诊所",
+&"position": Vector2(5768, 5560),
+"region": "旧渔村",
+"style": 9
+}, {
+"containers": ["supply_z03_03_01", "supply_z03_03_02", "supply_z03_03_03"],
+"description": "末班撤离船的记录仍压在调度台上。呼叫设备已转移到东北岬角，中继站是继续查找出路的关键。",
+"id": "poi_z03_03",
+"name": "调度屋",
+&"position": Vector2(5864, 5448),
+"region": "旧渔村",
+"style": 10
+}, {
+"containers": ["supply_z03_04_01", "supply_z03_04_02", "supply_z03_04_03"],
+"description": "渔工箱还留有烟熏架备份图。码头补给偏向布、绳和盐；沿西侧村路返回内陆比贴水走更容易辨路。",
+"id": "poi_z03_04",
+"name": "东码头",
+&"position": Vector2(5896, 5432),
+"region": "旧渔村",
+"style": 11
+}, {
+"containers": ["supply_z04_01_01", "supply_z04_01_02", "supply_z04_01_03"],
+"description": "泵房检修页记着蒸馏接线法。泵出的水仍带咸味；蒸馏器要用木炭加工海水，别直接灌进饮水壶。",
+"id": "poi_z04_01",
+"name": "泵房",
+&"position": Vector2(1976, 3704),
+"region": "芦苇湿地",
+"style": 12
+}, {
+"containers": ["supply_z04_02_01", "supply_z04_02_02", "supply_z04_02_03"],
+"description": "栈道穿过低洼浅水，离开木板会浸湿衣物。湿地的东西两端都有补给，天黑前先确认退路。",
+"id": "poi_z04_02",
+"name": "芦苇栈道",
+&"position": Vector2(1912, 3784),
+"region": "芦苇湿地",
+"style": 13
+}, {
+"containers": ["supply_z04_03_01", "supply_z04_03_02", "supply_z04_03_03"],
+"description": "运行表保留了中继站的备用频段。先读记录再操作三只调频盘，试错后需要等待设备冷却。",
+"id": "poi_z04_03",
+"name": "监测小屋",
+&"position": Vector2(1880, 3592),
+"region": "芦苇湿地",
+"style": 14
+}, {
+"containers": ["supply_z04_04_01", "supply_z04_04_02", "supply_z04_04_03"],
+"description": "旧渡口堆着黏土、草药和包装布。浅水会让衣物变湿；向北绕回栈道，或向东离开湿地。",
+"id": "poi_z04_04",
+"name": "淤泥渡口",
+&"position": Vector2(1816, 3912),
+"region": "芦苇湿地",
+"style": 15
+}, {
+"containers": ["supply_z05_01_01", "supply_z05_01_02", "supply_z05_01_03"],
+"description": "旧路在山肩处断开，仍能沿内陆绕行。矿石与石料较重，长途搬运前先预留背包重量。",
+"id": "poi_z05_01",
+"name": "崩落公路",
+&"position": Vector2(4136, 3784),
+"region": "赤石山脊",
+"style": 16
+}, {
+"containers": ["supply_z05_02_01", "supply_z05_02_02", "supply_z05_02_03"],
+"description": "坡肩视线开阔，北方的维护道通向岬灯站。矿脉需要有耐久的镐，采空后四日恢复。",
+"id": "poi_z05_02",
+"name": "石脊眺台",
+&"position": Vector2(4456, 3416),
+"region": "赤石山脊",
+"style": 17
+}, {
+"containers": ["supply_z05_03_01", "supply_z05_03_02", "supply_z05_03_03"],
+"description": "巡线施工册留下风雨木屋图。木屋要备木料、石料、绳和布，适合作为长期经营的主营地。",
+"id": "poi_z05_03",
+"name": "巡线营",
+&"position": Vector2(4568, 3160),
+"region": "赤石山脊",
+"style": 18
+}, {
+"containers": ["supply_z05_04_01", "supply_z05_04_02", "supply_z05_04_03"],
+"description": "高架留着医护转运签收页和修理台备份图。诊所缓存需要这份签名；仓外也能找到石料和矿点。",
+"id": "poi_z05_04",
+"name": "山腰仓",
+&"position": Vector2(4440, 3544),
+"region": "赤石山脊",
+"style": 19
+}, {
+"containers": ["supply_z06_01_01", "supply_z06_01_02", "supply_z06_01_03"],
+"description": "中继塔已停止发信，操作台在东南侧机房。这里能找到电气零件，但只有修好设备才能联系船台。",
+"id": "poi_z06_01",
+"name": "中继塔",
+&"position": Vector2(5624, 1800),
+"region": "岬灯中继站",
+"style": 20
+}, {
+"containers": ["supply_z06_02_01", "supply_z06_02_02", "supply_z06_02_03"],
+"description": "机组先要校准片、工作频段和蓄电组。校准片在西北采石场外洞，频段在西侧湿地，电源工单在东岸观察站。",
+"id": "poi_z06_02",
+"name": "机房",
+&"position": Vector2(5640, 1832),
+"region": "岬灯中继站",
+"style": 21
+}, {
+"containers": ["supply_z06_03_01", "supply_z06_03_02", "supply_z06_03_03"],
+"description": "柜里留有风雨木屋施工图备份。出发去采石场前可在宿舍周围补布、干粮和常用维修材料。",
+"id": "poi_z06_03",
+"name": "维修宿舍",
+&"position": Vector2(5496, 1896),
+"region": "岬灯中继站",
+"style": 22
+}, {
+"containers": ["supply_z06_04_01", "supply_z06_04_02", "supply_z06_04_03"],
+"description": "停用缆道指向西侧山肩。沿陆地绕行到采石场，不必进入外海；把余下体力留给返程。",
+"id": "poi_z06_04",
+"name": "北坡缆道",
+&"position": Vector2(5416, 1656),
+"region": "岬灯中继站",
+"style": 23
+}, {
+"containers": ["supply_z07_01_01", "supply_z07_01_02", "supply_z07_01_03"],
+"description": "废料堆里有矿石和燃料。采矿需要镐；若只找中继站校准片，先去南面的外洞工具间。",
+"id": "poi_z07_01",
+"name": "采石坑",
+&"position": Vector2(2648, 2024),
+"region": "废采石场",
+"style": 24
+}, {
+"containers": ["supply_z07_02_01", "supply_z07_02_02", "supply_z07_02_03"],
+"description": "旧标签下夹着校准片。拿到它就可以返回中继站，不必为了主线继续深入封存区域。",
+"id": "poi_z07_02",
+"name": "外洞工具间",
+&"position": Vector2(2600, 2184),
+"region": "废采石场",
+"style": 25
+}, {
+"containers": ["supply_z07_03_01", "supply_z07_03_02", "supply_z07_03_03"],
+"description": "岩口通向共振洞道，沿测量标线可穿行至封存库。深室在岔路里；只取主线校准片可去南侧外洞工具间，不必深入。",
+"id": "poi_z07_03",
+"name": "共振洞道",
+&"position": Vector2(2744, 1912),
+"region": "废采石场",
+"style": 26
+}, {
+"containers": ["sealed_medicine_shelf", "supply_z07_04_02", "supply_z07_04_03"],
+"description": "封存架保留医药和测量档。药膏配方在医药架也有一份；调查记录会影响离岛后能还原多少真相。",
+"id": "poi_z07_04",
+"name": "封存库",
+&"position": Vector2(2568, 2088),
+"region": "废采石场",
+"style": 27
+}, {
+"containers": ["estuary_spares", "supply_z08_01_02", "supply_z08_01_03"],
+"description": "设备台放着蓄电组工单，机件箱有电子零件和线束。水处理架同时留有蒸馏图样备份。",
+"id": "poi_z08_01",
+"name": "冲毁观察站",
+&"position": Vector2(6520, 3624),
+"region": "黑潮入海口",
+"style": 28
+}, {
+"containers": ["supply_z08_02_01", "supply_z08_02_02", "supply_z08_02_03"],
+"description": "浮台的绑扎箱仍未完全进水。东岸有浅水鱼锚和潮漂回收点，可为远行营地补食物与零件。",
+"id": "poi_z08_02",
+"name": "搁浅浮台",
+&"position": Vector2(6584, 3752),
+"region": "黑潮入海口",
+"style": 29
+}, {
+"containers": ["supply_z08_03_01", "supply_z08_03_02", "supply_z08_03_03"],
+"description": "红白浮标标出接应滩。收到船台回应后再勘察，并在浮标十二米内架火盆；预约后留出赶路和守火时间。",
+"id": "poi_z08_03",
+"name": "接应海湾",
+&"position": Vector2(6552, 3960),
+"region": "黑潮入海口",
+"style": 30
+}, {
+"containers": ["supply_z08_04_01", "supply_z08_04_02", "supply_z08_04_03"],
+"description": "后坡岩口通向潮声洞道，沿旧缆线可返回冲毁观察站。洞内常暗，带好照明；北侧岸路与西侧内陆撤离路仍可通行。",
+"id": "poi_z08_04",
+"name": "潮声洞道",
+&"position": Vector2(6472, 4024),
+"region": "黑潮入海口",
+"style": 31
+}])
+terrain_patches = Array[Dictionary]([{ "rect": Rect2i(108, 228, 8, 12), "terrain": 1 }, { "rect": Rect2i(111, 226, 2, 18), "terrain": 4 }, { "rect": Rect2i(109, 233, 13, 2), "terrain": 4 }])
+
+interiors = Array[Dictionary]([{
+&"anchor": "archive_z02_a",
+"bounds": Rect2i(186, 321, 6, 6),
+"doors": Array[Vector2i]([Vector2i(191, 324), Vector2i(191, 325)]),
+&"id": "interior_z02_02",
+&"name": "林务小屋",
+&"poi": "poi_z02_02",
+&"style": 0
+}, {
+&"anchor": "fishing_manual",
+"bounds": Rect2i(356, 336, 7, 7),
+"doors": Array[Vector2i]([Vector2i(358, 342), Vector2i(359, 342)]),
+&"id": "interior_z03_01",
+&"name": "渔具铺",
+&"poi": "poi_z03_01",
+&"style": 1
+}, {
+&"anchor": "clinic_cabinet",
+"bounds": Rect2i(358, 344, 7, 7),
+"doors": Array[Vector2i]([Vector2i(364, 345), Vector2i(364, 346)]),
+&"id": "interior_z03_02",
+&"name": "诊所",
+&"poi": "poi_z03_02",
+&"style": 2
+}, {
+&"anchor": "village_dispatch",
+"bounds": Rect2i(363, 337, 7, 7),
+"doors": Array[Vector2i]([Vector2i(367, 343), Vector2i(368, 343), Vector2i(369, 340)]),
+&"id": "interior_z03_03",
+&"name": "调度屋",
+&"poi": "poi_z03_03",
+&"style": 3
+}, {
+&"anchor": "archive_z04_b",
+"bounds": Rect2i(120, 228, 7, 7),
+"doors": Array[Vector2i]([Vector2i(121, 234), Vector2i(122, 234)]),
+&"id": "interior_z04_01",
+&"name": "泵房",
+&"poi": "poi_z04_01",
+&"style": 4
+}, {
+&"anchor": "marsh_monitor",
+"bounds": Rect2i(114, 221, 7, 7),
+"doors": Array[Vector2i]([Vector2i(115, 227), Vector2i(116, 227)]),
+&"id": "interior_z04_03",
+&"name": "监测小屋",
+&"poi": "poi_z04_03",
+&"style": 5
+}, {
+&"anchor": "ridge_toolrack",
+"bounds": Rect2i(274, 218, 7, 7),
+"doors": Array[Vector2i]([Vector2i(280, 220), Vector2i(280, 221)]),
+&"id": "interior_z05_04",
+&"name": "山腰仓",
+&"poi": "poi_z05_04",
+&"style": 6
+}, {
+&"anchor": "relay_console",
+"bounds": Rect2i(349, 111, 7, 7),
+"doors": Array[Vector2i]([Vector2i(350, 117), Vector2i(351, 117)]),
+&"id": "interior_z06_02",
+&"name": "机房",
+&"poi": "poi_z06_02",
+&"style": 7
+}, {
+&"anchor": "maintenance_quarters_cabinet",
+"bounds": Rect2i(340, 116, 7, 7),
+"doors": Array[Vector2i]([Vector2i(341, 122), Vector2i(342, 122)]),
+&"id": "interior_z06_03",
+&"name": "维修宿舍",
+&"poi": "poi_z06_03",
+&"style": 8
+}, {
+&"anchor": "quarry_toolroom",
+"bounds": Rect2i(159, 133, 6, 6),
+"doors": Array[Vector2i]([Vector2i(164, 135), Vector2i(164, 136), Vector2i(161, 133)]),
+&"id": "interior_z07_02",
+&"name": "外洞工具间",
+&"poi": "poi_z07_02",
+&"style": 9
+}, {
+&"anchor": "sealed_medicine_shelf",
+"bounds": Rect2i(157, 127, 6, 6),
+"doors": Array[Vector2i]([Vector2i(162, 128), Vector2i(162, 129), Vector2i(157, 127), Vector2i(157, 128), Vector2i(157, 131)]),
+&"id": "interior_z07_04",
+&"name": "封存库",
+&"poi": "poi_z07_04",
+&"style": 10
+}, {
+&"anchor": "observation_table",
+"bounds": Rect2i(404, 224, 7, 7),
+"doors": Array[Vector2i]([Vector2i(405, 230), Vector2i(406, 230)]),
+&"id": "interior_z08_01",
+&"name": "冲毁观察站",
+&"poi": "poi_z08_01",
+&"style": 11
+}])
+
+
+caves = Array[Dictionary]([{
+"id": "cave_resonance",
+"name": "共振洞道",
+"bounds": Rect2i(16, 16, 80, 64),
+"floors": Array[Rect2i]([Rect2i(20, 58, 10, 12), Rect2i(26, 60, 25, 4), Rect2i(47, 44, 4, 20), Rect2i(47, 44, 25, 4), Rect2i(68, 28, 4, 20), Rect2i(68, 28, 20, 4), Rect2i(82, 24, 8, 12), Rect2i(47, 36, 4, 12), Rect2i(36, 24, 18, 14)]),
+"portals": Array[Dictionary]([{"surface_anchor": "poi_z07_03", "inside_exit": "cave_resonance_quarry_exit", "inside_cell": Vector2i(24, 64)}, {"surface_anchor": "poi_z07_04", "inside_exit": "cave_resonance_archive_exit", "inside_cell": Vector2i(86, 30)}])
+}, {
+"id": "cave_tidal",
+"name": "潮声洞道",
+"bounds": Rect2i(416, 432, 80, 64),
+"floors": Array[Rect2i]([Rect2i(420, 440, 10, 10), Rect2i(426, 443, 27, 4), Rect2i(449, 443, 4, 25), Rect2i(449, 464, 25, 4), Rect2i(470, 464, 4, 16), Rect2i(470, 476, 20, 4), Rect2i(484, 474, 8, 12), Rect2i(438, 462, 10, 10), Rect2i(444, 464, 9, 4)]),
+"portals": Array[Dictionary]([{"surface_anchor": "poi_z08_01", "inside_exit": "cave_tidal_observation_exit", "inside_cell": Vector2i(424, 445)}, {"surface_anchor": "poi_z08_04", "inside_exit": "cave_tidal_bay_exit", "inside_cell": Vector2i(488, 480)}])
+}])
+
+
+dog_packs = Array[Dictionary]([{
+"id": "dog_forest_01", "slots": Array[Dictionary]([
+{"id": "s01", "cell": Vector2i(164, 350)},
+{"id": "s02", "cell": Vector2i(166, 352)},
+{"id": "s03", "cell": Vector2i(168, 350)}])
+}, {
+"id": "dog_marsh_01", "slots": Array[Dictionary]([
+{"id": "s01", "cell": Vector2i(136, 254)},
+{"id": "s02", "cell": Vector2i(138, 256)},
+{"id": "s03", "cell": Vector2i(140, 254)}])
+}])
+
+human_outposts = Array[Dictionary]([{
+"id": "village", "name": "渔村拆解点", "reinforcement": Vector2i(371, 334),
+"slots": Array[Dictionary]([
+{"id": "s01", "species": "e_scavenger", "home": Vector2i(348, 345)},
+{"id": "s02", "species": "e_scavenger", "home": Vector2i(365, 357)},
+{"id": "a01", "species": "e_archer", "home": Vector2i(366, 354)}])
+}, {
+"id": "relay", "name": "中继站拆解点", "reinforcement": Vector2i(338, 104),
+"slots": Array[Dictionary]([
+{"id": "s01", "species": "e_scavenger", "home": Vector2i(343, 107)},
+{"id": "a01", "species": "e_archer", "home": Vector2i(359, 125)}])
+}, {
+"id": "ridge", "name": "山脊巡守点", "reinforcement": Vector2i(340, 103),
+"slots": Array[Dictionary]([{"id": "b01", "species": "e_brute", "home": Vector2i(268, 217)}])
+}, {
+"id": "bay_north", "name": "海湾北侧拆解点", "reinforcement": Vector2i(412, 235),
+"slots": Array[Dictionary]([{"id": "s01", "species": "e_scavenger", "home": Vector2i(397, 239)}])
+}])

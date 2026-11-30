@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BuildingDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/content/building_definition.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/camp/signal_brazier.svg" id="2"]
+
+[resource]
+resource_name = "信号火盆"
+script = ExtResource("1")
+definition_id = &"b_signal_brazier"
+texture = ExtResource("2")
+required_plan = &"bp_signal"
+visual_frames = 2
+materials = {&"wood": 12, &"stone": 8, &"scrap": 4}
+duration_game_minutes = 20.0
+footprint = Vector2i(2, 2)
+max_health = 300.0

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="LiquidDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/content/liquid_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+definition_id = &"clean_water"
+potable = true

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/content/enemy_definition.gd" id="1"]
+
+[resource]
+resource_name = "拾荒弓手"
+script = ExtResource("1")
+definition_id = &"e_archer"
+max_health = 55.0
+drops = {&"arrow": 3, &"fiber": 2, &"cloth": 1}

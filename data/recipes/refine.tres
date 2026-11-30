@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RecipeDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/content/recipe_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+definition_id = &"r_refine"
+materials = {&"ore": 3, &"charcoal": 2}
+output_definition_id = &"scrap"
+output_quantity = 3
+duration_game_minutes = 180.0

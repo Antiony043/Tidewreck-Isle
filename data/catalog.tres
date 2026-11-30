@@ -1,0 +1,171 @@
+[gd_resource type="Resource" script_class="ContentCatalog" load_steps=130 format=3]
+
+[ext_resource type="Script" path="res://src/content/content_catalog.gd" id="1"]
+[ext_resource type="Resource" path="res://data/recipes/rope.tres" id="2"]
+[ext_resource type="Resource" path="res://data/buildings/firepit.tres" id="3"]
+[ext_resource type="Resource" path="res://data/items/wood.tres" id="4"]
+[ext_resource type="Resource" path="res://data/items/stone.tres" id="5"]
+[ext_resource type="Resource" path="res://data/items/fiber.tres" id="6"]
+[ext_resource type="Resource" path="res://data/items/rope.tres" id="7"]
+[ext_resource type="Resource" path="res://data/liquids/clean_water.tres" id="8"]
+[ext_resource type="Resource" path="res://data/items/canteen.tres" id="9"]
+[ext_resource type="Resource" path="res://data/items/biscuit.tres" id="10"]
+[ext_resource type="Resource" path="res://data/items/cloth.tres" id="11"]
+[ext_resource type="Resource" path="res://data/items/whistle.tres" id="12"]
+[ext_resource type="Resource" path="res://data/items/salvage_knife.tres" id="13"]
+[ext_resource type="Resource" path="res://data/items/bandage.tres" id="14"]
+[ext_resource type="Resource" path="res://data/items/match.tres" id="15"]
+[ext_resource type="Resource" path="res://data/items/note_z01_b.tres" id="16"]
+[ext_resource type="Resource" path="res://data/items/spoiled_food.tres" id="17"]
+[ext_resource type="Resource" path="res://data/items/clay_pot.tres" id="18"]
+[ext_resource type="Resource" path="res://data/items/clay.tres" id="19"]
+[ext_resource type="Resource" path="res://data/items/shellfish.tres" id="20"]
+[ext_resource type="Resource" path="res://data/liquids/raw_water.tres" id="21"]
+[ext_resource type="Resource" path="res://data/liquids/sea_water.tres" id="22"]
+[ext_resource type="Resource" path="res://data/items/stone_knife.tres" id="craft_1"]
+[ext_resource type="Resource" path="res://data/recipes/stone_knife.tres" id="craft_2"]
+[ext_resource type="Resource" path="res://data/items/drill.tres" id="craft_3"]
+[ext_resource type="Resource" path="res://data/recipes/drill.tres" id="craft_4"]
+[ext_resource type="Resource" path="res://data/items/stone_axe.tres" id="craft_5"]
+[ext_resource type="Resource" path="res://data/recipes/stone_axe.tres" id="craft_6"]
+[ext_resource type="Resource" path="res://data/recipes/bandage.tres" id="craft_7"]
+[ext_resource type="Resource" path="res://data/items/splint.tres" id="craft_8"]
+[ext_resource type="Resource" path="res://data/recipes/splint.tres" id="craft_9"]
+
+[ext_resource type="Resource" path="res://data/recipes/pot.tres" id="camp_0"]
+[ext_resource type="Resource" path="res://data/recipes/shellfish.tres" id="camp_1"]
+[ext_resource type="Resource" path="res://data/recipes/boil.tres" id="camp_2"]
+[ext_resource type="Resource" path="res://data/items/cooked_shellfish.tres" id="camp_3"]
+
+[ext_resource type="Resource" path="res://data/buildings/lean_to.tres" id="shelter"]
+
+[ext_resource type="Resource" path="res://data/items/resin.tres" id="resin"]
+
+[ext_resource type="Resource" path="res://data/buildings/chest.tres" id="chest"]
+
+[ext_resource type="Resource" path="res://data/items/hide.tres" id="hide"]
+[ext_resource type="Resource" path="res://data/items/sinew.tres" id="sinew"]
+[ext_resource type="Resource" path="res://data/items/raw_meat.tres" id="raw_meat"]
+[ext_resource type="Resource" path="res://data/items/cooked_meat.tres" id="cooked_meat"]
+[ext_resource type="Resource" path="res://data/recipes/meat.tres" id="r_meat"]
+[ext_resource type="Resource" path="res://data/enemies/boar.tres" id="e_boar"]
+
+[ext_resource type="Resource" path="res://data/items/scrap.tres" id="scrap"]
+[ext_resource type="Resource" path="res://data/items/copper_wire.tres" id="copper_wire"]
+[ext_resource type="Resource" path="res://data/items/electronics.tres" id="electronics"]
+[ext_resource type="Resource" path="res://data/items/charcoal.tres" id="charcoal"]
+[ext_resource type="Resource" path="res://data/items/battery_pack.tres" id="battery_pack"]
+[ext_resource type="Resource" path="res://data/buildings/repair_bench.tres" id="repair_bench"]
+[ext_resource type="Resource" path="res://data/buildings/radio_desk.tres" id="radio_desk"]
+[ext_resource type="Resource" path="res://data/recipes/battery.tres" id="r_battery"]
+
+[ext_resource type="Resource" path="res://data/buildings/signal_brazier.tres" id="brazier"]
+
+[ext_resource type="Resource" path="res://data/items/berry.tres" id="berry"]
+
+[ext_resource type="Resource" path="res://data/items/decoy.tres" id="decoy"]
+[ext_resource type="Resource" path="res://data/recipes/decoy.tres" id="r_decoy"]
+
+[ext_resource type="Resource" path="res://data/items/seed.tres" id="seed"]
+[ext_resource type="Resource" path="res://data/items/root_crop.tres" id="root_crop"]
+[ext_resource type="Resource" path="res://data/items/herb.tres" id="herb"]
+[ext_resource type="Resource" path="res://data/items/stew.tres" id="stew"]
+[ext_resource type="Resource" path="res://data/items/herbal_tea.tres" id="herbal_tea"]
+[ext_resource type="Resource" path="res://data/buildings/garden.tres" id="garden"]
+[ext_resource type="Resource" path="res://data/recipes/stew.tres" id="r_stew"]
+[ext_resource type="Resource" path="res://data/recipes/tea.tres" id="r_tea"]
+
+[ext_resource type="Resource" path="res://data/buildings/rain_barrel.tres" id="rain_barrel"]
+[ext_resource type="Resource" path="res://data/items/salt.tres" id="salt"]
+
+[ext_resource type="Resource" path="res://data/buildings/kiln.tres" id="kiln"]
+[ext_resource type="Resource" path="res://data/buildings/distiller.tres" id="distiller"]
+[ext_resource type="Resource" path="res://data/items/ore.tres" id="ore"]
+[ext_resource type="Resource" path="res://data/recipes/charcoal.tres" id="r_charcoal"]
+[ext_resource type="Resource" path="res://data/recipes/refine.tres" id="r_refine"]
+
+[ext_resource type="Resource" path="res://data/buildings/workbench.tres" id="workbench"]
+[ext_resource type="Resource" path="res://data/items/pickaxe.tres" id="pickaxe"]
+[ext_resource type="Resource" path="res://data/recipes/pickaxe.tres" id="r_pickaxe"]
+
+[ext_resource type="Resource" path="res://data/buildings/fish_trap.tres" id="fish_trap"]
+[ext_resource type="Resource" path="res://data/items/bait.tres" id="bait"]
+[ext_resource type="Resource" path="res://data/items/raw_fish.tres" id="raw_fish"]
+[ext_resource type="Resource" path="res://data/items/cooked_fish.tres" id="cooked_fish"]
+[ext_resource type="Resource" path="res://data/recipes/bait.tres" id="r_bait"]
+[ext_resource type="Resource" path="res://data/recipes/bait_spoiled.tres" id="r_bait_spoiled"]
+[ext_resource type="Resource" path="res://data/recipes/fish.tres" id="r_fish"]
+
+[ext_resource type="Resource" path="res://data/buildings/smoker.tres" id="smoker"]
+[ext_resource type="Resource" path="res://data/items/smoked_fish.tres" id="smoked_fish"]
+[ext_resource type="Resource" path="res://data/items/smoked_meat.tres" id="smoked_meat"]
+[ext_resource type="Resource" path="res://data/recipes/smoke_fish.tres" id="r_smoke_fish"]
+[ext_resource type="Resource" path="res://data/recipes/smoke_meat.tres" id="r_smoke_meat"]
+
+[ext_resource type="Resource" path="res://data/recipes/repair_light.tres" id="r_repair_light"]
+
+[ext_resource type="Resource" path="res://data/recipes/cloth.tres" id="r_cloth"]
+[ext_resource type="Resource" path="res://data/recipes/salve.tres" id="r_salve"]
+[ext_resource type="Resource" path="res://data/items/salve.tres" id="salve"]
+[ext_resource type="Resource" path="res://data/items/antibiotic.tres" id="antibiotic"]
+
+[ext_resource type="Resource" path="res://data/buildings/snare.tres" id="snare"]
+
+[ext_resource type="Resource" path="res://data/buildings/lookout.tres" id="lookout"]
+
+[ext_resource type="Resource" path="res://data/buildings/barricade.tres" id="barricade"]
+
+[ext_resource type="Resource" path="res://data/buildings/hut.tres" id="hut"]
+
+[ext_resource type="Resource" path="res://data/buildings/medical_cot.tres" id="medical_cot"]
+
+[ext_resource type="Resource" path="res://data/buildings/lamp_post.tres" id="lamp_post"]
+
+[ext_resource type="Resource" path="res://data/enemies/listener.tres" id="listener"]
+
+[ext_resource type="Resource" path="res://data/items/rain_cloak.tres" id="eq_rain_cloak"]
+[ext_resource type="Resource" path="res://data/items/hide_vest.tres" id="eq_hide_vest"]
+[ext_resource type="Resource" path="res://data/items/reinforced_pack.tres" id="eq_reinforced_pack"]
+[ext_resource type="Resource" path="res://data/recipes/cloak.tres" id="eq_r_cloak"]
+[ext_resource type="Resource" path="res://data/recipes/vest.tres" id="eq_r_vest"]
+[ext_resource type="Resource" path="res://data/recipes/pack.tres" id="eq_r_pack"]
+[ext_resource type="Resource" path="res://data/recipes/repair_cloth.tres" id="eq_r_repair_cloth"]
+
+[ext_resource type="Resource" path="res://data/enemies/deer.tres" id="deer"]
+
+[ext_resource type="Resource" path="res://data/items/bow.tres" id="bow"]
+[ext_resource type="Resource" path="res://data/items/arrow.tres" id="arrow"]
+
+[ext_resource type="Resource" path="res://data/recipes/bow.tres" id="r_bow"]
+[ext_resource type="Resource" path="res://data/recipes/arrow.tres" id="r_arrow"]
+
+[ext_resource type="Resource" path="res://data/items/torch.tres" id="torch"]
+[ext_resource type="Resource" path="res://data/items/lantern.tres" id="lantern"]
+[ext_resource type="Resource" path="res://data/recipes/torch.tres" id="r_torch"]
+[ext_resource type="Resource" path="res://data/recipes/lantern.tres" id="r_lantern"]
+
+[ext_resource type="Resource" path="res://data/items/metal_axe.tres" id="metal_axe"]
+[ext_resource type="Resource" path="res://data/items/spear.tres" id="spear"]
+[ext_resource type="Resource" path="res://data/items/machete.tres" id="machete"]
+
+[ext_resource type="Resource" path="res://data/recipes/metal_axe.tres" id="r_metal_axe"]
+[ext_resource type="Resource" path="res://data/recipes/spear.tres" id="r_spear"]
+[ext_resource type="Resource" path="res://data/recipes/machete.tres" id="r_machete"]
+
+[ext_resource type="Resource" path="res://data/enemies/scavenger.tres" id="e_scavenger"]
+
+[ext_resource type="Resource" path="res://data/enemies/archer.tres" id="e_archer"]
+[ext_resource type="Resource" path="res://data/enemies/brute.tres" id="e_brute"]
+
+[ext_resource type="Resource" path="res://data/enemies/dog.tres" id="e_dog"]
+
+[ext_resource type="Resource" path="res://data/items/sulfur_ore.tres" id="sulfur_ore"]
+[ext_resource type="Resource" path="res://data/items/scent_pouch.tres" id="scent_pouch"]
+[ext_resource type="Resource" path="res://data/recipes/scent.tres" id="r_scent"]
+
+[ext_resource type="Resource" path="res://data/enemies/caller.tres" id="e_caller"]
+[ext_resource type="Resource" path="res://data/enemies/warden.tres" id="e_warden"]
+
+[resource]
+script = ExtResource("1")
+definitions = Array[Resource]([ExtResource("e_caller"), ExtResource("e_warden"), ExtResource("sulfur_ore"), ExtResource("scent_pouch"), ExtResource("r_scent"), ExtResource("e_dog"), ExtResource("e_archer"), ExtResource("e_brute"), ExtResource("e_scavenger"), ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("10"), ExtResource("11"), ExtResource("12"), ExtResource("13"), ExtResource("14"), ExtResource("15"), ExtResource("16"), ExtResource("17"), ExtResource("18"), ExtResource("19"), ExtResource("20"), ExtResource("21"), ExtResource("22"), ExtResource("craft_1"), ExtResource("craft_2"), ExtResource("craft_3"), ExtResource("craft_4"), ExtResource("craft_5"), ExtResource("craft_6"), ExtResource("craft_7"), ExtResource("craft_8"), ExtResource("craft_9"), ExtResource("camp_0"), ExtResource("camp_1"), ExtResource("camp_2"), ExtResource("camp_3"), ExtResource("shelter"), ExtResource("resin"), ExtResource("chest"), ExtResource("hide"), ExtResource("sinew"), ExtResource("raw_meat"), ExtResource("cooked_meat"), ExtResource("r_meat"), ExtResource("e_boar"), ExtResource("scrap"), ExtResource("copper_wire"), ExtResource("electronics"), ExtResource("charcoal"), ExtResource("battery_pack"), ExtResource("repair_bench"), ExtResource("radio_desk"), ExtResource("r_battery"), ExtResource("brazier"), ExtResource("berry"), ExtResource("decoy"), ExtResource("r_decoy"), ExtResource("seed"), ExtResource("root_crop"), ExtResource("herb"), ExtResource("stew"), ExtResource("herbal_tea"), ExtResource("garden"), ExtResource("r_stew"), ExtResource("r_tea"), ExtResource("rain_barrel"), ExtResource("salt"), ExtResource("kiln"), ExtResource("distiller"), ExtResource("ore"), ExtResource("r_charcoal"), ExtResource("r_refine"), ExtResource("workbench"), ExtResource("pickaxe"), ExtResource("r_pickaxe"), ExtResource("fish_trap"), ExtResource("bait"), ExtResource("raw_fish"), ExtResource("cooked_fish"), ExtResource("r_bait"), ExtResource("r_bait_spoiled"), ExtResource("r_fish"), ExtResource("smoker"), ExtResource("smoked_fish"), ExtResource("smoked_meat"), ExtResource("r_smoke_fish"), ExtResource("r_smoke_meat"), ExtResource("r_repair_light"), ExtResource("r_cloth"), ExtResource("r_salve"), ExtResource("salve"), ExtResource("antibiotic"), ExtResource("snare"), ExtResource("lookout"), ExtResource("barricade"), ExtResource("hut"), ExtResource("medical_cot"), ExtResource("lamp_post"), ExtResource("listener"), ExtResource("eq_rain_cloak"), ExtResource("eq_hide_vest"), ExtResource("eq_reinforced_pack"), ExtResource("eq_r_cloak"), ExtResource("eq_r_vest"), ExtResource("eq_r_pack"), ExtResource("eq_r_repair_cloth"), ExtResource("deer"), ExtResource("bow"), ExtResource("arrow"), ExtResource("r_bow"), ExtResource("r_arrow"), ExtResource("torch"), ExtResource("lantern"), ExtResource("r_torch"), ExtResource("r_lantern"), ExtResource("metal_axe"), ExtResource("spear"), ExtResource("machete"), ExtResource("r_metal_axe"), ExtResource("r_spear"), ExtResource("r_machete")])

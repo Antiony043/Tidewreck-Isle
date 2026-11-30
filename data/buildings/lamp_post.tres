@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BuildingDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/content/building_definition.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/camp/lamp_post.svg" id="2"]
+
+[resource]
+resource_name = "营地灯架"
+script = ExtResource("1")
+definition_id = &"b_lamp_post"
+texture = ExtResource("2")
+visual_frames = 2
+materials = {&"wood": 4, &"scrap": 2, &"copper_wire": 1}
+duration_game_minutes = 10.0
+footprint = Vector2i(1, 1)
+max_health = 180.0

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RecipeDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/content/recipe_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+definition_id = &"r_battery"
+materials = {&"electronics": 4, &"copper_wire": 4, &"scrap": 4, &"resin": 2, &"charcoal": 2}
+output_definition_id = &"battery_pack"
+output_quantity = 1
+duration_game_minutes = 60.0

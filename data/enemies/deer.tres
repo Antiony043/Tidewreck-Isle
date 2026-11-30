@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/content/enemy_definition.gd" id="1"]
+
+[resource]
+resource_name = "林鹿"
+script = ExtResource("1")
+definition_id = &"e_deer"
+max_health = 35.0
+drops = {&"raw_meat": 3, &"hide": 1, &"sinew": 1}

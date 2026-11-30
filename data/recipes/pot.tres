@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="RecipeDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/content/recipe_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+definition_id = &"r_pot"
+materials = {&"clay": 3, &"stone": 1, &"wood": 2}
+output_definition_id = &"clay_pot"
+duration_game_minutes = 10.0

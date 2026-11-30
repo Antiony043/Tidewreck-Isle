@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="SurvivalRules" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/content/survival_rules.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+consumption_effects = {"smoked_fish": {"satiety": 24.0, "hydration": -2.0}, "smoked_meat": {"satiety": 30.0, "hydration": -2.0}, "raw_fish": {"satiety": 15.0}, "cooked_fish": {"satiety": 24.0, "hydration": 2.0}, "root_crop": {"satiety": 12.0, "hydration": 3.0}, "stew": {"satiety": 40.0, "hydration": 10.0}, "herbal_tea": {"hydration": 15.0}, "berry": {"satiety": 6.0, "hydration": 2.0}, "clean_water_025": {"hydration": 25.0}, "biscuit": {"satiety": 18.0, "hydration": -2.0}, "cooked_shellfish": {"satiety": 14.0}, "raw_meat": {"satiety": 20.0}, "cooked_meat": {"satiety": 30.0}, "shellfish": {"satiety": 8.0}, "spoiled_food": {"satiety": 3.0, "hydration": -5.0}}

@@ -1,0 +1,485 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://src/ui/inventory_panel.gd" id="1"]
+
+[ext_resource type="Script" path="res://src/ui/inventory_item_grid.gd" id="2"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/items/equipment_body.svg" id="3"]
+
+[sub_resource type="StyleBoxFlat" id="Paper"]
+bg_color = Color(0.075, 0.13, 0.14, 1)
+border_color = Color(0.47, 0.59, 0.49, 1)
+border_width_top = 3
+content_margin_left = 20.0
+content_margin_right = 20.0
+content_margin_top = 16.0
+content_margin_bottom = 16.0
+
+
+[sub_resource type="StyleBoxFlat" id="List"]
+bg_color = Color(0.04, 0.075, 0.08, 1)
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+
+
+[node name="InventoryPanel" type="ColorRect"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture_filter = 1
+color = Color(0.014, 0.03, 0.035, 0.9)
+script = ExtResource("1")
+
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+
+[node name="Paper" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(1120, 580)
+theme_override_styles/panel = SubResource("Paper")
+
+
+[node name="Scroll" type="ScrollContainer" parent="Center/Paper"]
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 1
+
+[node name="Column" type="VBoxContainer" parent="Center/Paper/Scroll"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+
+[node name="Header" type="HBoxContainer" parent="Center/Paper/Scroll/Column"]
+
+
+
+[node name="Title" type="Label" parent="Center/Paper/Scroll/Column/Header"]
+text = "随 身 行 囊"
+theme_override_font_sizes/font_size = 27
+size_flags_horizontal = 3
+
+
+[node name="Close" type="Button" parent="Center/Paper/Scroll/Column/Header"]
+unique_name_in_owner = true
+text = "返回岛上"
+custom_minimum_size.y = 36
+theme_override_font_sizes/font_size = 17
+
+
+
+[node name="Columns" type="HFlowContainer" parent="Center/Paper/Scroll/Column"]
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 14
+
+
+[node name="Equipment" type="VBoxContainer" parent="Center/Paper/Scroll/Column/Columns"]
+custom_minimum_size.x = 144
+theme_override_constants/separation = 6
+
+
+[node name="EquipmentTitle" type="Label" parent="Center/Paper/Scroll/Column/Columns/Equipment"]
+text = "穿戴 / 装备"
+theme_override_font_sizes/font_size = 19
+
+
+
+[node name="Body" type="TextureRect" parent="Center/Paper/Scroll/Column/Columns/Equipment"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(144, 124)
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 5
+
+
+[node name="Slot_body" type="Button" parent="Center/Paper/Scroll/Column/Columns/Equipment"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(144, 46)
+disabled = true
+theme_override_font_sizes/font_size = 14
+icon_alignment = 0
+expand_icon = true
+theme_override_constants/icon_max_width = 24
+text = "躯干 · 无"
+text_overrun_behavior = 3
+alignment = 0
+
+[node name="Slot_outer" type="Button" parent="Center/Paper/Scroll/Column/Columns/Equipment"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(144, 46)
+disabled = true
+theme_override_font_sizes/font_size = 14
+icon_alignment = 0
+expand_icon = true
+theme_override_constants/icon_max_width = 24
+text = "外披 · 无"
+text_overrun_behavior = 3
+alignment = 0
+
+[node name="Slot_pack" type="Button" parent="Center/Paper/Scroll/Column/Columns/Equipment"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(144, 46)
+disabled = true
+theme_override_font_sizes/font_size = 14
+icon_alignment = 0
+expand_icon = true
+theme_override_constants/icon_max_width = 24
+text = "背包 · 无"
+text_overrun_behavior = 3
+alignment = 0
+
+[node name="Slot_light" type="Button" parent="Center/Paper/Scroll/Column/Columns/Equipment"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(144, 46)
+disabled = true
+theme_override_font_sizes/font_size = 14
+icon_alignment = 0
+expand_icon = true
+theme_override_constants/icon_max_width = 24
+text = "照明 · 无"
+text_overrun_behavior = 3
+alignment = 0
+
+[node name="EquipmentStatus" type="Label" parent="Center/Paper/Scroll/Column/Columns/Equipment"]
+unique_name_in_owner = true
+text = "躯干：普通衣物"
+theme_override_font_sizes/font_size = 16
+custom_minimum_size.x = 144
+autowrap_mode = 3
+
+
+[node name="Pack" type="VBoxContainer" parent="Center/Paper/Scroll/Column/Columns"]
+unique_name_in_owner = true
+custom_minimum_size.x = 300
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+
+[node name="PackTitle" type="Label" parent="Center/Paper/Scroll/Column/Columns/Pack"]
+unique_name_in_owner = true
+text = "随身背包"
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+
+
+[node name="PackList" type="ItemList" parent="Center/Paper/Scroll/Column/Columns/Pack"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 302)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("List")
+theme_override_font_sizes/font_size = 15
+theme_override_constants/v_separation = 8
+theme_override_constants/h_separation = 6
+max_columns = 3
+same_column_width = true
+fixed_column_width = 88
+max_text_lines = 2
+icon_mode = 0
+fixed_icon_size = Vector2i(48, 48)
+script = ExtResource("2")
+container_id = &"pack"
+
+
+[node name="PackTransfers" type="HBoxContainer" parent="Center/Paper/Scroll/Column/Columns/Pack"]
+
+
+
+[node name="PackMove" type="Button" parent="Center/Paper/Scroll/Column/Columns/Pack/PackTransfers"]
+unique_name_in_owner = true
+text = "存1件 →"
+custom_minimum_size.y = 36
+theme_override_font_sizes/font_size = 17
+size_flags_horizontal = 3
+
+
+[node name="PackStack" type="Button" parent="Center/Paper/Scroll/Column/Columns/Pack/PackTransfers"]
+unique_name_in_owner = true
+text = "整组 →"
+custom_minimum_size.y = 36
+theme_override_font_sizes/font_size = 17
+
+
+
+[node name="PackTools" type="HBoxContainer" parent="Center/Paper/Scroll/Column/Columns/Pack"]
+
+
+
+[node name="Sort" type="Button" parent="Center/Paper/Scroll/Column/Columns/Pack/PackTools"]
+unique_name_in_owner = true
+text = "整理"
+custom_minimum_size.y = 36
+theme_override_font_sizes/font_size = 17
+size_flags_horizontal = 3
+
+
+[node name="Split" type="Button" parent="Center/Paper/Scroll/Column/Columns/Pack/PackTools"]
+unique_name_in_owner = true
+text = "拆分"
+custom_minimum_size.y = 36
+theme_override_font_sizes/font_size = 17
+
+
+
+[node name="Details" type="VBoxContainer" parent="Center/Paper/Scroll/Column/Columns"]
+custom_minimum_size.x = 220
+theme_override_constants/separation = 7
+
+
+[node name="DetailHeader" type="HBoxContainer" parent="Center/Paper/Scroll/Column/Columns/Details"]
+
+
+
+[node name="DetailIcon" type="TextureRect" parent="Center/Paper/Scroll/Column/Columns/Details/DetailHeader"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 60)
+expand_mode = 1
+stretch_mode = 5
+
+
+[node name="DetailName" type="Label" parent="Center/Paper/Scroll/Column/Columns/Details/DetailHeader"]
+unique_name_in_owner = true
+text = "选择物品"
+theme_override_font_sizes/font_size = 21
+custom_minimum_size.x = 145
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+
+[node name="DetailText" type="Label" parent="Center/Paper/Scroll/Column/Columns/Details"]
+unique_name_in_owner = true
+text = "选中查看详情。"
+theme_override_font_sizes/font_size = 17
+custom_minimum_size = Vector2(220, 146)
+autowrap_mode = 3
+
+
+[node name="QuantityRow" type="HBoxContainer" parent="Center/Paper/Scroll/Column/Columns/Details"]
+
+
+
+[node name="QuantityTitle" type="Label" parent="Center/Paper/Scroll/Column/Columns/Details/QuantityRow"]
+text = "数量"
+theme_override_font_sizes/font_size = 17
+
+
+
+[node name="Quantity" type="SpinBox" parent="Center/Paper/Scroll/Column/Columns/Details/QuantityRow"]
+unique_name_in_owner = true
+min_value = 1.0
+max_value = 999.0
+value = 1.0
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 17
+
+
+[node name="MoveQuantity" type="Button" parent="Center/Paper/Scroll/Column/Columns/Details"]
+unique_name_in_owner = true
+text = "转移指定数量"
+custom_minimum_size.y = 36
+theme_override_font_sizes/font_size = 17
+
+
+
+[node name="Actions" type="VBoxContainer" parent="Center/Paper/Scroll/Column/Columns/Details"]
+theme_override_constants/separation = 5
+
+
+[node name="DropGround" type="Button" parent="Center/Paper/Scroll/Column/Columns/Details/Actions"]
+unique_name_in_owner = true
+text = "丢到脚边 1 件"
+custom_minimum_size.y = 36
+theme_override_font_sizes/font_size = 17
+disabled = true
+
+
+[node name="GroundHint" type="Label" parent="Center/Paper/Scroll/Column/Columns/Details/Actions"]
+text = "袋内物品保留；地图标记持续24游戏小时。"
+custom_minimum_size.x = 220
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 3
+
+
+[node name="Use" type="Button" parent="Center/Paper/Scroll/Column/Columns/Details/Actions"]
+unique_name_in_owner = true
+text = "使用一份"
+custom_minimum_size.y = 36
+theme_override_font_sizes/font_size = 17
+
+
+
+[node name="EquipGear" type="Button" parent="Center/Paper/Scroll/Column/Columns/Details/Actions"]
+unique_name_in_owner = true
+text = "穿戴装备"
+custom_minimum_size.y = 36
+theme_override_font_sizes/font_size = 17
+visible = false
+
+
+[node name="Wounds" type="OptionButton" parent="Center/Paper/Scroll/Column/Columns/Details/Actions"]
+unique_name_in_owner = true
+text = "选择伤口"
+theme_override_font_sizes/font_size = 17
+
+
+[node name="Wash" type="Button" parent="Center/Paper/Scroll/Column/Columns/Details/Actions"]
+unique_name_in_owner = true
+text = "清洗伤口"
+custom_minimum_size.y = 36
+theme_override_font_sizes/font_size = 17
+
+
+
+[node name="Cache" type="VBoxContainer" parent="Center/Paper/Scroll/Column/Columns"]
+unique_name_in_owner = true
+custom_minimum_size.x = 300
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+
+[node name="CacheTitle" type="Label" parent="Center/Paper/Scroll/Column/Columns/Cache"]
+unique_name_in_owner = true
+text = "外部容器 → 随身"
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+
+
+[node name="CacheList" type="ItemList" parent="Center/Paper/Scroll/Column/Columns/Cache"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 302)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("List")
+theme_override_font_sizes/font_size = 15
+theme_override_constants/v_separation = 8
+theme_override_constants/h_separation = 6
+max_columns = 3
+same_column_width = true
+fixed_column_width = 88
+max_text_lines = 2
+icon_mode = 0
+fixed_icon_size = Vector2i(48, 48)
+script = ExtResource("2")
+container_id = &""
+
+
+[node name="CacheEmpty" type="Label" parent="Center/Paper/Scroll/Column/Columns/Cache"]
+unique_name_in_owner = true
+text = "已取空 / 暂无可取物品"
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+
+
+[node name="CacheTransfers" type="HBoxContainer" parent="Center/Paper/Scroll/Column/Columns/Cache"]
+
+
+
+[node name="CacheMove" type="Button" parent="Center/Paper/Scroll/Column/Columns/Cache/CacheTransfers"]
+unique_name_in_owner = true
+text = "← 取1件"
+custom_minimum_size.y = 36
+theme_override_font_sizes/font_size = 17
+size_flags_horizontal = 3
+
+
+[node name="CacheStack" type="Button" parent="Center/Paper/Scroll/Column/Columns/Cache/CacheTransfers"]
+unique_name_in_owner = true
+text = "← 整组"
+custom_minimum_size.y = 36
+theme_override_font_sizes/font_size = 17
+
+
+
+[node name="TakeAll" type="Button" parent="Center/Paper/Scroll/Column/Columns/Cache"]
+unique_name_in_owner = true
+text = "← 全部拿取"
+custom_minimum_size.y = 36
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.95, 0.82, 0.55, 1)
+
+
+[node name="GroundMerge" type="VBoxContainer" parent="Center/Paper/Scroll/Column/Columns/Cache"]
+unique_name_in_owner = true
+visible = false
+theme_override_constants/separation = 5
+
+
+[node name="GroundMergeTitle" type="Label" parent="Center/Paper/Scroll/Column/Columns/Cache/GroundMerge"]
+text = "相邻地面袋 → 当前袋"
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+
+
+[node name="GroundSources" type="OptionButton" parent="Center/Paper/Scroll/Column/Columns/Cache/GroundMerge"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 17
+custom_minimum_size.y = 36
+fit_to_longest_item = false
+clip_text = true
+
+
+[node name="MergeGround" type="Button" parent="Center/Paper/Scroll/Column/Columns/Cache/GroundMerge"]
+unique_name_in_owner = true
+text = "合并可装物品"
+tooltip_text = "转入当前袋能装下的物品；容量不足或被预留的部分仍留在来源袋。"
+custom_minimum_size.y = 36
+theme_override_font_sizes/font_size = 17
+disabled = true
+
+
+[node name="Water" type="HBoxContainer" parent="Center/Paper/Scroll/Column"]
+unique_name_in_owner = true
+visible = false
+theme_override_constants/separation = 7
+
+
+[node name="Quarter" type="Button" parent="Center/Paper/Scroll/Column/Water"]
+unique_name_in_owner = true
+text = "取 0.25 L"
+custom_minimum_size.y = 36
+theme_override_font_sizes/font_size = 17
+
+
+
+[node name="Litre" type="Button" parent="Center/Paper/Scroll/Column/Water"]
+unique_name_in_owner = true
+text = "取 1 L"
+custom_minimum_size.y = 36
+theme_override_font_sizes/font_size = 17
+
+
+
+[node name="PourTarget" type="OptionButton" parent="Center/Paper/Scroll/Column/Water"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 17
+
+
+[node name="Pour" type="Button" parent="Center/Paper/Scroll/Column/Water"]
+unique_name_in_owner = true
+text = "分装 0.25 L"
+custom_minimum_size.y = 36
+theme_override_font_sizes/font_size = 17
+
+
+
+[node name="Dump" type="Button" parent="Center/Paper/Scroll/Column/Water"]
+unique_name_in_owner = true
+text = "倒空"
+custom_minimum_size.y = 36
+theme_override_font_sizes/font_size = 17
+
+
+
+[node name="Notice" type="Label" parent="Center/Paper/Scroll/Column"]
+unique_name_in_owner = true
+text = "选中查看详情；点击明确按钮才使用。"
+theme_override_font_sizes/font_size = 16
+custom_minimum_size = Vector2(0, 44)
+autowrap_mode = 3
+theme_override_colors/font_color = Color(0.84, 0.78, 0.62, 1)

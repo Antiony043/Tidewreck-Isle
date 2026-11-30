@@ -1,0 +1,863 @@
+[gd_resource type="Resource" script_class="NewGameLoadout" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/content/new_game_loadout.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+containers = {
+"clinic_cabinet": [{"item": "antibiotic", "quantity": 2}, {"item": "bandage", "quantity": 2}],
+"clinic_reward_cache": [{"item": "antibiotic", "quantity": 2}],
+"sealed_medicine_shelf": [{"item": "antibiotic", "quantity": 2}],
+"ranger_cache": [{"item": "seed", "quantity": 4}, {"item": "cloth", "quantity": 4}],
+"fishing_spares": [{"item": "scrap", "quantity": 14}, {"item": "copper_wire", "quantity": 7}, {"item": "wood", "quantity": 4}],
+"estuary_spares": [{"item": "electronics", "quantity": 8}, {"item": "copper_wire", "quantity": 9}, {"item": "scrap", "quantity": 10}],
+"charcoal_shed": [{"item": "charcoal", "quantity": 4}, {"item": "wood", "quantity": 6}, {"item": "resin", "quantity": 2}],
+"pack": [
+{"item": "canteen", "liquid": "clean_water", "litres": 0.5},
+{"item": "biscuit", "quantity": 2},
+{"item": "cloth", "quantity": 2},
+{"item": "whistle"}
+],
+"coast_crate_01": [
+{"item": "salvage_knife", "durability": 40.0},
+{"item": "bandage", "quantity": 2},
+{"item": "match", "quantity": 6},
+{"item": "note_z01_b"}
+],
+
+"supply_z01_01_01": [{
+"item": "biscuit",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "cloth",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z01_01_02": [{
+"item": "wood",
+"max_quantity": 5,
+"min_quantity": 3
+}, {
+"item": "resin",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z01_01_03": [{
+"item": "scrap",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "fiber",
+"max_quantity": 3,
+"min_quantity": 2
+}],
+"supply_z01_02_02": [{
+"item": "wood",
+"max_quantity": 5,
+"min_quantity": 3
+}, {
+"item": "resin",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z01_02_03": [{
+"item": "scrap",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "fiber",
+"max_quantity": 3,
+"min_quantity": 2
+}],
+"supply_z01_03_02": [{
+"item": "wood",
+"max_quantity": 5,
+"min_quantity": 3
+}, {
+"item": "resin",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z01_03_03": [{
+"item": "scrap",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "fiber",
+"max_quantity": 3,
+"min_quantity": 2
+}],
+"supply_z01_04_01": [{
+"item": "biscuit",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "cloth",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z01_04_02": [{
+"item": "wood",
+"max_quantity": 5,
+"min_quantity": 3
+}, {
+"item": "resin",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z01_04_03": [{
+"item": "scrap",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "fiber",
+"max_quantity": 3,
+"min_quantity": 2
+}],
+"supply_z02_01_01": [{
+"item": "fiber",
+"max_quantity": 5,
+"min_quantity": 3
+}, {
+"item": "rope",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z02_01_02": [{
+"item": "wood",
+"max_quantity": 5,
+"min_quantity": 3
+}, {
+"item": "resin",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z02_01_03": [{
+"item": "seed",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "cloth",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z02_02_01": [{
+"item": "fiber",
+"max_quantity": 5,
+"min_quantity": 3
+}, {
+"item": "rope",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z02_02_02": [{
+"item": "wood",
+"max_quantity": 5,
+"min_quantity": 3
+}, {
+"item": "resin",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z02_02_03": [{
+"item": "seed",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "cloth",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z02_03_02": [{
+"item": "wood",
+"max_quantity": 5,
+"min_quantity": 3
+}, {
+"item": "resin",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z02_03_03": [{
+"item": "seed",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "cloth",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z02_04_02": [{
+"item": "wood",
+"max_quantity": 5,
+"min_quantity": 3
+}, {
+"item": "resin",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z02_04_03": [{
+"item": "seed",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "cloth",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z03_01_02": [{
+"item": "cloth",
+"max_quantity": 3,
+"min_quantity": 2
+}, {
+"item": "salt",
+"max_quantity": 3,
+"min_quantity": 1
+}],
+"supply_z03_01_03": [{
+"item": "biscuit",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "bandage",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z03_02_03": [{
+"item": "biscuit",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "bandage",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z03_03_01": [{
+"item": "scrap",
+"max_quantity": 4,
+"min_quantity": 2
+}, {
+"item": "copper_wire",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z03_03_02": [{
+"item": "cloth",
+"max_quantity": 3,
+"min_quantity": 2
+}, {
+"item": "salt",
+"max_quantity": 3,
+"min_quantity": 1
+}],
+"supply_z03_03_03": [{
+"item": "biscuit",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "bandage",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z03_04_01": [{
+"item": "scrap",
+"max_quantity": 4,
+"min_quantity": 2
+}, {
+"item": "copper_wire",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z03_04_02": [{
+"item": "cloth",
+"max_quantity": 3,
+"min_quantity": 2
+}, {
+"item": "salt",
+"max_quantity": 3,
+"min_quantity": 1
+}],
+"supply_z03_04_03": [{
+"item": "biscuit",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "bandage",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z04_01_01": [{
+"item": "clay",
+"max_quantity": 4,
+"min_quantity": 2
+}, {
+"item": "herb",
+"max_quantity": 3,
+"min_quantity": 1
+}],
+"supply_z04_01_02": [{
+"item": "resin",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "cloth",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z04_01_03": [{
+"item": "salt",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "fiber",
+"max_quantity": 3,
+"min_quantity": 2
+}],
+"supply_z04_02_01": [{
+"item": "clay",
+"max_quantity": 4,
+"min_quantity": 2
+}, {
+"item": "herb",
+"max_quantity": 3,
+"min_quantity": 1
+}],
+"supply_z04_02_02": [{
+"item": "resin",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "cloth",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z04_02_03": [{
+"item": "salt",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "fiber",
+"max_quantity": 3,
+"min_quantity": 2
+}],
+"supply_z04_03_01": [{
+"item": "clay",
+"max_quantity": 4,
+"min_quantity": 2
+}, {
+"item": "herb",
+"max_quantity": 3,
+"min_quantity": 1
+}],
+"supply_z04_03_02": [{
+"item": "resin",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "cloth",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z04_03_03": [{
+"item": "salt",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "fiber",
+"max_quantity": 3,
+"min_quantity": 2
+}],
+"supply_z04_04_01": [{
+"item": "clay",
+"max_quantity": 4,
+"min_quantity": 2
+}, {
+"item": "herb",
+"max_quantity": 3,
+"min_quantity": 1
+}],
+"supply_z04_04_02": [{
+"item": "resin",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "cloth",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z04_04_03": [{
+"item": "salt",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "fiber",
+"max_quantity": 3,
+"min_quantity": 2
+}],
+"supply_z05_01_01": [{
+"item": "ore",
+"max_quantity": 3,
+"min_quantity": 2
+}, {
+"item": "stone",
+"max_quantity": 4,
+"min_quantity": 2
+}],
+"supply_z05_01_02": [{
+"item": "scrap",
+"max_quantity": 4,
+"min_quantity": 2
+}, {
+"item": "cloth",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z05_01_03": [{
+"item": "copper_wire",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "charcoal",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z05_02_01": [{
+"item": "ore",
+"max_quantity": 3,
+"min_quantity": 2
+}, {
+"item": "stone",
+"max_quantity": 4,
+"min_quantity": 2
+}],
+"supply_z05_02_02": [{
+"item": "scrap",
+"max_quantity": 4,
+"min_quantity": 2
+}, {
+"item": "cloth",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z05_02_03": [{
+"item": "copper_wire",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "charcoal",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z05_03_01": [{
+"item": "ore",
+"max_quantity": 3,
+"min_quantity": 2
+}, {
+"item": "stone",
+"max_quantity": 4,
+"min_quantity": 2
+}],
+"supply_z05_03_02": [{
+"item": "scrap",
+"max_quantity": 4,
+"min_quantity": 2
+}, {
+"item": "cloth",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z05_03_03": [{
+"item": "copper_wire",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "charcoal",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z05_04_01": [{
+"item": "ore",
+"max_quantity": 3,
+"min_quantity": 2
+}, {
+"item": "stone",
+"max_quantity": 4,
+"min_quantity": 2
+}],
+"supply_z05_04_02": [{
+"item": "scrap",
+"max_quantity": 4,
+"min_quantity": 2
+}, {
+"item": "cloth",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z05_04_03": [{
+"item": "copper_wire",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "charcoal",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z06_01_01": [{
+"item": "electronics",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "copper_wire",
+"max_quantity": 3,
+"min_quantity": 1
+}],
+"supply_z06_01_02": [{
+"item": "scrap",
+"max_quantity": 4,
+"min_quantity": 2
+}, {
+"item": "resin",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z06_01_03": [{
+"item": "bandage",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "biscuit",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z06_02_01": [{
+"item": "electronics",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "copper_wire",
+"max_quantity": 3,
+"min_quantity": 1
+}],
+"supply_z06_02_02": [{
+"item": "scrap",
+"max_quantity": 4,
+"min_quantity": 2
+}, {
+"item": "resin",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z06_02_03": [{
+"item": "bandage",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "biscuit",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z06_03_01": [{
+"item": "electronics",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "copper_wire",
+"max_quantity": 3,
+"min_quantity": 1
+}],
+"supply_z06_03_02": [{
+"item": "scrap",
+"max_quantity": 4,
+"min_quantity": 2
+}, {
+"item": "resin",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z06_03_03": [{
+"item": "bandage",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "biscuit",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z06_04_01": [{
+"item": "electronics",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "copper_wire",
+"max_quantity": 3,
+"min_quantity": 1
+}],
+"supply_z06_04_02": [{
+"item": "scrap",
+"max_quantity": 4,
+"min_quantity": 2
+}, {
+"item": "resin",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z06_04_03": [{
+"item": "bandage",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "biscuit",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z07_01_01": [{
+"item": "ore",
+"max_quantity": 4,
+"min_quantity": 2
+}, {
+"item": "charcoal",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z07_01_02": [{
+"item": "scrap",
+"max_quantity": 4,
+"min_quantity": 2
+}, {
+"item": "copper_wire",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z07_01_03": [{
+"item": "electronics",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "cloth",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z07_02_01": [{
+"item": "ore",
+"max_quantity": 4,
+"min_quantity": 2
+}, {
+"item": "charcoal",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z07_02_02": [{
+"item": "scrap",
+"max_quantity": 4,
+"min_quantity": 2
+}, {
+"item": "copper_wire",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z07_02_03": [{
+"item": "electronics",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "cloth",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z07_03_01": [{
+"item": "ore",
+"max_quantity": 4,
+"min_quantity": 2
+}, {
+"item": "charcoal",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z07_03_02": [{
+"item": "scrap",
+"max_quantity": 4,
+"min_quantity": 2
+}, {
+"item": "copper_wire",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z07_03_03": [{
+"item": "electronics",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "cloth",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z07_04_02": [{
+"item": "scrap",
+"max_quantity": 4,
+"min_quantity": 2
+}, {
+"item": "copper_wire",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z07_04_03": [{
+"item": "electronics",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "cloth",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z08_01_02": [{
+"item": "scrap",
+"max_quantity": 3,
+"min_quantity": 2
+}, {
+"item": "rope",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z08_01_03": [{
+"item": "bandage",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "biscuit",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z08_02_01": [{
+"item": "electronics",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "salt",
+"max_quantity": 3,
+"min_quantity": 1
+}],
+"supply_z08_02_02": [{
+"item": "scrap",
+"max_quantity": 3,
+"min_quantity": 2
+}, {
+"item": "rope",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z08_02_03": [{
+"item": "bandage",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "biscuit",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z08_03_01": [{
+"item": "electronics",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "salt",
+"max_quantity": 3,
+"min_quantity": 1
+}],
+"supply_z08_03_02": [{
+"item": "scrap",
+"max_quantity": 3,
+"min_quantity": 2
+}, {
+"item": "rope",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z08_03_03": [{
+"item": "bandage",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "biscuit",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z08_04_01": [{
+"item": "electronics",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "salt",
+"max_quantity": 3,
+"min_quantity": 1
+}],
+"supply_z08_04_02": [{
+"item": "scrap",
+"max_quantity": 3,
+"min_quantity": 2
+}, {
+"item": "rope",
+"max_quantity": 2,
+"min_quantity": 1
+}],
+"supply_z08_04_03": [{
+"item": "bandage",
+"max_quantity": 2,
+"min_quantity": 1
+}, {
+"item": "biscuit",
+"max_quantity": 2,
+"min_quantity": 1
+}]
+
+}
+gather_points = {
+"drift_south_01": {"item": "scrap", "quantity": 2, "regrow_minutes": 2880, "drift": true},
+"drift_south_02": {"item": "scrap", "quantity": 2, "regrow_minutes": 2880, "drift": true},
+"drift_east_01": {"item": "scrap", "quantity": 2, "regrow_minutes": 2880, "drift": true},
+"drift_east_02": {"item": "scrap", "quantity": 2, "regrow_minutes": 2880, "drift": true},
+"ridge_ore_01": {"item": "ore", "quantity": 3, "regrow_minutes": 5760, "required_tool": "pickaxe", "action_minutes": 4.0},
+"ridge_ore_02": {"item": "ore", "quantity": 3, "regrow_minutes": 5760, "required_tool": "pickaxe", "action_minutes": 4.0},
+"ridge_ore_03": {"item": "ore", "quantity": 3, "regrow_minutes": 5760, "required_tool": "pickaxe", "action_minutes": 4.0},
+"ridge_ore_04": {"item": "ore", "quantity": 3, "regrow_minutes": 5760, "required_tool": "pickaxe", "action_minutes": 4.0},
+"ridge_ore_05": {"item": "sulfur_ore", "quantity": 3, "regrow_minutes": 5760, "required_tool": "pickaxe", "action_minutes": 4.0},
+"ridge_ore_06": {"item": "sulfur_ore", "quantity": 3, "regrow_minutes": 5760, "required_tool": "pickaxe", "action_minutes": 4.0},
+"quarry_ore_01": {"item": "ore", "quantity": 3, "regrow_minutes": 5760, "required_tool": "pickaxe", "action_minutes": 4.0},
+"quarry_ore_02": {"item": "ore", "quantity": 3, "regrow_minutes": 5760, "required_tool": "pickaxe", "action_minutes": 4.0},
+"quarry_ore_03": {"item": "ore", "quantity": 3, "regrow_minutes": 5760, "required_tool": "pickaxe", "action_minutes": 4.0},
+"quarry_ore_04": {"item": "ore", "quantity": 3, "regrow_minutes": 5760, "required_tool": "pickaxe", "action_minutes": 4.0},
+"quarry_ore_05": {"item": "ore", "quantity": 3, "regrow_minutes": 5760, "required_tool": "pickaxe", "action_minutes": 4.0},
+"quarry_ore_06": {"item": "ore", "quantity": 3, "regrow_minutes": 5760, "required_tool": "pickaxe", "action_minutes": 4.0},
+"forest_grass_01": {"item": "fiber", "quantity": 2, "regrow_minutes": 2880},
+"forest_grass_02": {"item": "fiber", "quantity": 2, "regrow_minutes": 2880},
+"forest_grass_03": {"item": "fiber", "quantity": 2, "regrow_minutes": 2880},
+"forest_grass_04": {"item": "fiber", "quantity": 2, "regrow_minutes": 2880},
+"forest_grass_05": {"item": "fiber", "quantity": 2, "regrow_minutes": 2880},
+"forest_grass_06": {"item": "fiber", "quantity": 2, "regrow_minutes": 2880},
+"forest_grass_07": {"item": "fiber", "quantity": 2, "regrow_minutes": 2880},
+"forest_grass_08": {"item": "fiber", "quantity": 2, "regrow_minutes": 2880},
+"forest_grass_09": {"item": "fiber", "quantity": 2, "regrow_minutes": 2880},
+"forest_grass_10": {"item": "fiber", "quantity": 2, "regrow_minutes": 2880},
+"forest_grass_11": {"item": "fiber", "quantity": 2, "regrow_minutes": 2880},
+"forest_grass_12": {"item": "fiber", "quantity": 2, "regrow_minutes": 2880},
+"forest_herb_01": {"item": "herb", "quantity": 2, "regrow_minutes": 2880},
+"forest_herb_02": {"item": "herb", "quantity": 2, "regrow_minutes": 2880},
+"forest_herb_03": {"item": "herb", "quantity": 2, "regrow_minutes": 2880},
+"forest_herb_04": {"item": "herb", "quantity": 2, "regrow_minutes": 2880},
+"forest_herb_05": {"item": "herb", "quantity": 2, "regrow_minutes": 2880},
+"forest_herb_06": {"item": "herb", "quantity": 2, "regrow_minutes": 2880},
+"forest_berry_01": {"item": "berry", "quantity": 2, "regrow_minutes": 2880},
+"forest_berry_02": {"item": "berry", "quantity": 2, "regrow_minutes": 2880},
+"forest_berry_03": {"item": "berry", "quantity": 2, "regrow_minutes": 2880},
+"forest_berry_04": {"item": "berry", "quantity": 2, "regrow_minutes": 2880},
+"forest_berry_05": {"item": "berry", "quantity": 2, "regrow_minutes": 2880},
+"forest_berry_06": {"item": "berry", "quantity": 2, "regrow_minutes": 2880},
+"forest_berry_07": {"item": "berry", "quantity": 2, "regrow_minutes": 2880},
+"forest_berry_08": {"item": "berry", "quantity": 2, "regrow_minutes": 2880},
+"estuary_shellfish": {"item": "shellfish", "quantity": 4, "low_tide": true},
+"ridge_loose_stone": {"item": "stone", "quantity": 4},
+"coast_wood_01": {"item": "wood", "quantity": 8},
+"coast_stone_01": {"item": "stone", "quantity": 8},
+"coast_fiber_01": {"item": "fiber", "quantity": 8},
+"coast_clay_01": {"item": "clay", "quantity": 6},
+"coast_shellfish_01": {"item": "shellfish", "quantity": 4, "low_tide_after_first": true}
+}

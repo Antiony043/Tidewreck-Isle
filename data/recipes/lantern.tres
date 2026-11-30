@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RecipeDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/content/recipe_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+definition_id = &"r_lantern"
+materials = {&"scrap": 4, &"copper_wire": 1, &"charcoal": 1}
+output_definition_id = &"lantern"
+output_quantity = 1
+duration_game_minutes = 15.0

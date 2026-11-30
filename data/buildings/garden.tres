@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BuildingDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/content/building_definition.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/camp/garden_bed.svg" id="2"]
+
+[resource]
+resource_name = "种植床"
+script = ExtResource("1")
+definition_id = &"b_garden"
+texture = ExtResource("2")
+materials = {&"wood": 6, &"fiber": 4}
+duration_game_minutes = 15.0
+footprint = Vector2i(2, 2)
+max_health = 150.0

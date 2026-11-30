@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BuildingDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/content/building_definition.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/camp/repair_bench.svg" id="2"]
+
+[resource]
+resource_name = "修理台"
+script = ExtResource("1")
+definition_id = &"b_repair_bench"
+texture = ExtResource("2")
+required_plan = &"bp_repair"
+materials = {&"wood": 10, &"scrap": 8, &"copper_wire": 2}
+duration_game_minutes = 30.0
+footprint = Vector2i(2,1)
+max_health = 240

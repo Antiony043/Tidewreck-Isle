@@ -1,0 +1,337 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://src/ui/expedition_panel.gd" id="1"]
+[ext_resource type="Script" path="res://src/ui/island_chart.gd" id="2"]
+
+[ext_resource type="AudioStream" path="res://assets/audio/radio_squelch.wav" id="radio"]
+
+[ext_resource type="Theme" path="res://assets/ui/game_theme.tres" id="theme"]
+
+[sub_resource type="StyleBoxFlat" id="Page"]
+bg_color = Color(0.09, 0.16, 0.17, 1)
+border_color = Color(0.56, 0.67, 0.51, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+content_margin_left = 28.0
+content_margin_top = 18.0
+content_margin_right = 28.0
+content_margin_bottom = 18.0
+
+[node name="Journal" type="ColorRect"]
+visible = false
+color = Color(0.02, 0.05, 0.06, 0.84)
+script = ExtResource("1")
+theme = ExtResource("theme")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="RadioStatic" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("radio")
+
+[node name="Center" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Page" type="PanelContainer" parent="Center"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("Page")
+
+[node name="Column" type="VBoxContainer" parent="Center/Page"]
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="Center/Page/Column"]
+theme_override_constants/separation = 10
+
+[node name="BookTitle" type="Label" parent="Center/Page/Column/Header"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.95,0.87,0.67,1)
+
+[node name="Tabs" type="HBoxContainer" parent="Center/Page/Column"]
+
+[node name="JournalTab" type="Button" parent="Center/Page/Column/Tabs"]
+unique_name_in_owner = true
+text = "日记  J"
+
+[node name="MapTab" type="Button" parent="Center/Page/Column/Tabs"]
+unique_name_in_owner = true
+text = "地图  M"
+
+[node name="TimetableTab" type="Button" parent="Center/Page/Column/Tabs"]
+unique_name_in_owner = true
+visible = false
+text = "接应表"
+
+[node name="Recall" type="Button" parent="Center/Page/Column/Tabs"]
+unique_name_in_owner = true
+text = "回顾前情"
+
+[node name="CloseBook" type="Button" parent="Center/Page/Column/Header"]
+unique_name_in_owner = true
+text = "合上  Esc"
+
+[node name="Rule" type="HSeparator" parent="Center/Page/Column"]
+unique_name_in_owner = true
+
+
+[node name="JournalBody" type="HBoxContainer" parent="Center/Page/Column"]
+unique_name_in_owner = true
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="Left" type="VBoxContainer" parent="Center/Page/Column/JournalBody"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280,0)
+theme_override_constants/separation = 12
+
+[node name="RouteTitle" type="Label" parent="Center/Page/Column/JournalBody/Left"]
+unique_name_in_owner = true
+text = "逃离线索"
+
+[node name="TaskScroll" type="ScrollContainer" parent="Center/Page/Column/JournalBody/Left"]
+unique_name_in_owner = true
+size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 80)
+horizontal_scroll_mode = 0
+
+[node name="Content" type="VBoxContainer" parent="Center/Page/Column/JournalBody/Left/TaskScroll"]
+size_flags_horizontal = 3
+
+[node name="Tasks" type="Label" parent="Center/Page/Column/JournalBody/Left/TaskScroll/Content"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+size_flags_vertical = 0
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+
+[node name="Separator" type="HSeparator" parent="Center/Page/Column/JournalBody/Left"]
+unique_name_in_owner = true
+
+
+[node name="Next" type="Label" parent="Center/Page/Column/JournalBody/Left/TaskScroll/Content"]
+unique_name_in_owner = true
+autowrap_mode = 3
+
+[node name="CampActivity" type="VBoxContainer" parent="Center/Page/Column/JournalBody/Left/TaskScroll/Content"]
+unique_name_in_owner = true
+visible = false
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Separator" type="HSeparator" parent="Center/Page/Column/JournalBody/Left/TaskScroll/Content/CampActivity"]
+
+[node name="Heading" type="Label" parent="Center/Page/Column/JournalBody/Left/TaskScroll/Content/CampActivity"]
+text = "营地动静"
+theme_override_colors/font_color = Color(0.94, 0.79, 0.50, 1)
+
+[node name="CampActivityText" type="Label" parent="Center/Page/Column/JournalBody/Left/TaskScroll/Content/CampActivity"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="Middle" type="VSeparator" parent="Center/Page/Column/JournalBody"]
+unique_name_in_owner = true
+
+
+[node name="Right" type="VBoxContainer" parent="Center/Page/Column/JournalBody"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="RecordTitle" type="Label" parent="Center/Page/Column/JournalBody/Right"]
+unique_name_in_owner = true
+text = "已读记录"
+
+[node name="Records" type="ItemList" parent="Center/Page/Column/JournalBody/Right"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0,140)
+
+[node name="RecordScroll" type="ScrollContainer" parent="Center/Page/Column/JournalBody/Right"]
+unique_name_in_owner = true
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Reading" type="VBoxContainer" parent="Center/Page/Column/JournalBody/Right/RecordScroll"]
+size_flags_horizontal = 3
+
+[node name="Excerpt" type="Label" parent="Center/Page/Column/JournalBody/Right/RecordScroll/Reading"]
+unique_name_in_owner = true
+autowrap_mode = 3
+theme_override_constants/line_spacing = 5
+
+[node name="Dials" type="HBoxContainer" parent="Center/Page/Column/JournalBody/Right/RecordScroll/Reading"]
+unique_name_in_owner = true
+
+
+[node name="Label0" type="Label" parent="Center/Page/Column/JournalBody/Right/RecordScroll/Reading/Dials"]
+unique_name_in_owner = true
+text = "甲"
+
+[node name="DialA" type="OptionButton" parent="Center/Page/Column/JournalBody/Right/RecordScroll/Reading/Dials"]
+unique_name_in_owner = true
+
+
+[node name="Label1" type="Label" parent="Center/Page/Column/JournalBody/Right/RecordScroll/Reading/Dials"]
+unique_name_in_owner = true
+text = "乙"
+
+[node name="DialB" type="OptionButton" parent="Center/Page/Column/JournalBody/Right/RecordScroll/Reading/Dials"]
+unique_name_in_owner = true
+
+
+[node name="Label2" type="Label" parent="Center/Page/Column/JournalBody/Right/RecordScroll/Reading/Dials"]
+unique_name_in_owner = true
+text = "丙"
+
+[node name="DialC" type="OptionButton" parent="Center/Page/Column/JournalBody/Right/RecordScroll/Reading/Dials"]
+unique_name_in_owner = true
+
+
+[node name="Tune" type="Button" parent="Center/Page/Column/JournalBody/Right/RecordScroll/Reading/Dials"]
+unique_name_in_owner = true
+text = "测试频段"
+
+[node name="Install" type="Button" parent="Center/Page/Column/JournalBody/Right/RecordScroll/Reading"]
+unique_name_in_owner = true
+text = "安装蓄电组\n铜线 4 · 废金属 6"
+
+[node name="Call" type="Button" parent="Center/Page/Column/JournalBody/Right/RecordScroll/Reading"]
+unique_name_in_owner = true
+text = "呼叫救援\n保持联络 12 分钟"
+
+[node name="Result" type="Label" parent="Center/Page/Column/JournalBody/Right/RecordScroll/Reading"]
+unique_name_in_owner = true
+autowrap_mode = 3
+
+[node name="TimetableScroll" type="ScrollContainer" parent="Center/Page/Column"]
+unique_name_in_owner = true
+visible = false
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Timetable" type="VBoxContainer" parent="Center/Page/Column/TimetableScroll"]
+size_flags_horizontal = 3
+unique_name_in_owner = true
+visible = false
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="Location" type="Label" parent="Center/Page/Column/TimetableScroll/Timetable"]
+text = "黑潮入海口 · 红白浮标　410 东 / 248 南"
+autowrap_mode = 3
+theme_override_colors/font_color = Color(0.96, 0.85, 0.61, 1)
+
+[node name="WindowStatus" type="Label" parent="Center/Page/Column/TimetableScroll/Timetable"]
+unique_name_in_owner = true
+autowrap_mode = 3
+
+[node name="Rule" type="HSeparator" parent="Center/Page/Column/TimetableScroll/Timetable"]
+
+[node name="ChoicesHeading" type="Label" parent="Center/Page/Column/TimetableScroll/Timetable"]
+unique_name_in_owner = true
+text = "未来72小时可预约的晴窗"
+autowrap_mode = 3
+
+[node name="WindowChoices" type="ItemList" parent="Center/Page/Column/TimetableScroll/Timetable"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 164)
+
+[node name="WindowActions" type="HBoxContainer" parent="Center/Page/Column/TimetableScroll/Timetable"]
+unique_name_in_owner = true
+theme_override_constants/separation = 16
+
+[node name="ReserveWindow" type="Button" parent="Center/Page/Column/TimetableScroll/Timetable/WindowActions"]
+unique_name_in_owner = true
+text = "预约所选日期"
+
+[node name="CancelWindow" type="Button" parent="Center/Page/Column/TimetableScroll/Timetable/WindowActions"]
+unique_name_in_owner = true
+text = "取消本次预约"
+
+[node name="WhereToBook" type="Label" parent="Center/Page/Column/TimetableScroll/Timetable"]
+unique_name_in_owner = true
+text = "到岬灯机房或营地收听台，可以预约、改期或取消。"
+autowrap_mode = 3
+
+[node name="MapBody" type="VBoxContainer" parent="Center/Page/Column"]
+unique_name_in_owner = true
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="MapToolbar" type="HBoxContainer" parent="Center/Page/Column/MapBody"]
+theme_override_constants/separation = 8
+tooltip_text = "滚轮缩放，左键拖动，右键设标或移除。定位恢复附近视野；已探显示探索范围。"
+
+[node name="ZoomOut" type="Button" parent="Center/Page/Column/MapBody/MapToolbar"]
+unique_name_in_owner = true
+text = "−"
+tooltip_text = "缩小地图"
+
+[node name="ZoomIn" type="Button" parent="Center/Page/Column/MapBody/MapToolbar"]
+unique_name_in_owner = true
+text = "+"
+tooltip_text = "放大地图"
+
+[node name="ZoomLevel" type="Label" parent="Center/Page/Column/MapBody/MapToolbar"]
+unique_name_in_owner = true
+text = "100%"
+
+[node name="FocusPlayer" type="Button" parent="Center/Page/Column/MapBody/MapToolbar"]
+unique_name_in_owner = true
+text = "定位"
+tooltip_text = "重新居中你的位置，恢复附近视野"
+
+[node name="FitExplored" type="Button" parent="Center/Page/Column/MapBody/MapToolbar"]
+unique_name_in_owner = true
+text = "已探"
+tooltip_text = "缩放到目前已探索的范围"
+
+[node name="Overview" type="Button" parent="Center/Page/Column/MapBody/MapToolbar"]
+unique_name_in_owner = true
+text = "海图"
+tooltip_text = "已读救生海图提供的岛屿轮廓；不会展示未知站点"
+
+[node name="MapSplit" type="HBoxContainer" parent="Center/Page/Column/MapBody"]
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="Chart" type="Control" parent="Center/Page/Column/MapBody/MapSplit"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+size_flags_vertical = 3
+clip_contents = true
+script = ExtResource("2")
+
+[node name="MapSideScroll" type="ScrollContainer" parent="Center/Page/Column/MapBody/MapSplit"]
+unique_name_in_owner = true
+horizontal_scroll_mode = 0
+
+[node name="MapSide" type="VBoxContainer" parent="Center/Page/Column/MapBody/MapSplit/MapSideScroll"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 0)
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="MapPosition" type="Label" parent="Center/Page/Column/MapBody/MapSplit/MapSideScroll/MapSide"]
+unique_name_in_owner = true
+autowrap_mode = 3
+
+[node name="MapSelection" type="Label" parent="Center/Page/Column/MapBody/MapSplit/MapSideScroll/MapSide"]
+unique_name_in_owner = true
+autowrap_mode = 3
+
+[node name="FoodSites" type="CheckButton" parent="Center/Page/Column/MapBody/MapSplit/MapSideScroll/MapSide"]
+unique_name_in_owner = true
+text = "采集点"
+tooltip_text = "红果 / 绿草 / 紫药草 / 蓝渔点 / 灰矿石 / 黄硫矿；只显示已经探明的采集点，余量以现场为准"
+
+[node name="MapLegend" type="Label" parent="Center/Page/Column/MapBody/MapSplit/MapSideScroll/MapSide"]
+unique_name_in_owner = true
+autowrap_mode = 3

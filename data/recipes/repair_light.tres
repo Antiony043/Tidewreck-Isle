@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RecipeDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/content/recipe_definition.gd" id="1"]
+
+[resource]
+resource_name = "轻型工具修理"
+script = ExtResource("1")
+definition_id = &"r_repair_light"
+materials = {&"scrap": 1, &"fiber": 2}
+duration_game_minutes = 10.0
+restores_durability = true

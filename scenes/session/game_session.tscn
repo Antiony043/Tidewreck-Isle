@@ -1,0 +1,474 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://src/session/game_session.gd" id="1"]
+[ext_resource type="Script" path="res://src/session/world_display.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/world/island.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="4"]
+[ext_resource type="Theme" path="res://assets/ui/game_theme.tres" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/ui/inventory_panel.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/ui/crafting_panel.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/session/camp_controls.tscn" id="8"]
+[ext_resource type="Script" path="res://src/ui/quickbar.gd" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/ui/expedition_panel.tscn" id="10"]
+[ext_resource type="Script" path="res://src/ui/player_hud.gd" id="11_hud"]
+[ext_resource type="Texture2D" path="res://assets/ui/death_shore.svg" id="12_death"]
+
+[sub_resource type="StyleBoxFlat" id="PanelStyle"]
+bg_color = Color(0.055, 0.12, 0.15, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.63, 0.62, 0.45, 1)
+content_margin_left = 30.0
+content_margin_top = 25.0
+content_margin_right = 30.0
+content_margin_bottom = 25.0
+
+[sub_resource type="StyleBoxFlat" id="CampWarningStyle"]
+bg_color = Color(0.055, 0.12, 0.15, 0.96)
+border_width_left = 3
+border_color = Color(0.91, 0.73, 0.43, 1)
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+
+[node name="GameSession" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("5")
+script = ExtResource("1")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.025, 0.05, 0.065, 1)
+
+[node name="WorldDisplay" type="TextureRect" parent="."]
+texture_filter = 1
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+script = ExtResource("2")
+
+[node name="WorldViewport" type="SubViewport" parent="."]
+size = Vector2i(1280, 720)
+canvas_item_default_texture_filter = 0
+handle_input_locally = false
+audio_listener_enable_2d = true
+physics_object_picking = false
+render_target_update_mode = 4
+
+[node name="Island" parent="WorldViewport" instance=ExtResource("3")]
+[node name="Player" parent="WorldViewport" instance=ExtResource("4")]
+z_index = 2
+
+[node name="HUD" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("11_hud")
+
+[node name="RescueNotice" type="Label" parent="HUD"]
+unique_name_in_owner = true
+visible = false
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.91, 0.68, 1)
+theme_override_colors/font_outline_color = Color(0.09, 0.17, 0.19, 1)
+theme_override_constants/outline_size = 3
+autowrap_mode = 3
+
+[node name="TopBar" type="PanelContainer" parent="HUD"]
+layout_mode = 0
+mouse_filter = 0
+
+[node name="Row" type="HBoxContainer" parent="HUD/TopBar"]
+layout_mode = 2
+theme_override_constants/separation = 8
+mouse_filter = 2
+
+[node name="Info" type="VBoxContainer" parent="HUD/TopBar/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+mouse_filter = 2
+
+[node name="Clock" type="Label" parent="HUD/TopBar/Row/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "第 1 天  08:00"
+
+[node name="Slice" type="Label" parent="HUD/TopBar/Row/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+text = "岬灯岛 · 潮白湾"
+
+[node name="Environment" type="Label" parent="HUD/TopBar/Row/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+text = "晴 · 低潮 · 体感26℃"
+
+[node name="SavePending" type="Label" parent="HUD/TopBar/Row/Info"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+autowrap_mode = 3
+text = "待安全时自动保存"
+
+[node name="PauseButton" type="Button" parent="HUD/TopBar/Row"]
+layout_mode = 2
+size_flags_vertical = 0
+focus_mode = 0
+text = "暂停 Esc"
+
+[node name="SurvivalPanel" type="PanelContainer" parent="HUD"]
+layout_mode = 0
+mouse_filter = 0
+
+[node name="Rows" type="VBoxContainer" parent="HUD/SurvivalPanel"]
+layout_mode = 2
+theme_override_constants/separation = 5
+mouse_filter = 2
+
+[node name="Stats" type="GridContainer" parent="HUD/SurvivalPanel/Rows"]
+layout_mode = 2
+columns = 2
+mouse_filter = 2
+
+[node name="SurvivalStats" type="Label" parent="HUD/SurvivalPanel/Rows"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+tooltip_text = "清醒每小时：饱腹 -4、水分 -6、精力 -6。疾跑增加饥渴消耗。
+饱腹、水分、精力 ≤20 降低体力上限。饱腹或水分为零会损失生命。
+体感低于14℃累积受寒；受寒60降低体力上限，90开始损失生命。"
+
+[node name="SecondaryStats" type="HBoxContainer" parent="HUD/SurvivalPanel/Rows"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+
+[node name="SurvivalWarning" type="Label" parent="HUD/SurvivalPanel/Rows"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.69, 0.44, 1)
+autowrap_mode = 3
+mouse_filter = 2
+
+[node name="Quickbar" type="HBoxContainer" parent="HUD"]
+texture_filter = 1
+unique_name_in_owner = true
+layout_mode = 0
+theme_override_constants/separation = 4
+mouse_filter = 2
+script = ExtResource("9")
+
+[node name="HintRail" type="ScrollContainer" parent="HUD"]
+unique_name_in_owner = true
+layout_mode = 0
+horizontal_scroll_mode = 0
+mouse_filter = 1
+
+[node name="Hints" type="VBoxContainer" parent="HUD/HintRail"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+mouse_filter = 2
+
+[node name="CampPanel" type="PanelContainer" parent="HUD/HintRail/Hints"]
+unique_name_in_owner = true
+visible = false
+theme_override_styles/panel = SubResource("CampWarningStyle")
+mouse_filter = 0
+
+[node name="Rows" type="VBoxContainer" parent="HUD/HintRail/Hints/CampPanel"]
+theme_override_constants/separation = 5
+mouse_filter = 2
+
+[node name="CampHeading" type="Label" parent="HUD/HintRail/Hints/CampPanel/Rows"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.94, 0.79, 0.50, 1)
+text = "周边动静"
+mouse_filter = 2
+
+[node name="CampText" type="Label" parent="HUD/HintRail/Hints/CampPanel/Rows"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 19
+autowrap_mode = 3
+mouse_filter = 2
+
+[node name="IntentPanel" type="PanelContainer" parent="HUD/HintRail/Hints"]
+unique_name_in_owner = true
+mouse_filter = 0
+
+[node name="Rows" type="VBoxContainer" parent="HUD/HintRail/Hints/IntentPanel"]
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Heading" type="Label" parent="HUD/HintRail/Hints/IntentPanel/Rows"]
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.70, 0.76, 0.61, 1)
+text = "眼下的打算"
+mouse_filter = 2
+
+[node name="IntentText" type="Label" parent="HUD/HintRail/Hints/IntentPanel/Rows"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3
+mouse_filter = 2
+
+[node name="BottomBar" type="VBoxContainer" parent="HUD"]
+layout_mode = 0
+theme_override_constants/separation = 4
+mouse_filter = 2
+
+[node name="Prompt" type="Label" parent="HUD/BottomBar"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.89, 0.63, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.1, 0.1, 1)
+theme_override_constants/outline_size = 2
+autowrap_mode = 3
+text = "F 交互 · E 背包"
+
+[node name="Message" type="Label" parent="HUD/BottomBar"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+autowrap_mode = 3
+theme_override_colors/font_outline_color = Color(0.05, 0.1, 0.1, 1)
+theme_override_constants/outline_size = 2
+text = ""
+
+[node name="Controls" type="Label" parent="HUD/BottomBar"]
+visible = false
+layout_mode = 2
+text = ""
+
+[node name="InventoryPanel" parent="." instance=ExtResource("6")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="CraftingPanel" parent="." instance=ExtResource("7")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="CampControls" parent="." instance=ExtResource("8")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Journal" parent="." instance=ExtResource("10")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="PausePanel" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.02, 0.05, 0.07, 0.76)
+
+[node name="Center" type="CenterContainer" parent="PausePanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="PausePanel/Center"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("PanelStyle")
+
+[node name="Column" type="VBoxContainer" parent="PausePanel/Center/Panel"]
+custom_minimum_size = Vector2(480, 0)
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="PauseReason" type="Label" parent="PausePanel/Center/Panel/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "游戏已暂停"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="PausePanel/Center/Panel/Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+text = "继续探索"
+
+[node name="SaveButton" type="Button" parent="PausePanel/Center/Panel/Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+text = "保存与读取"
+
+[node name="SettingsButton" type="Button" parent="PausePanel/Center/Panel/Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+text = "设置"
+
+[node name="MenuButton" type="Button" parent="PausePanel/Center/Panel/Column"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+text = "返回主菜单"
+
+[node name="ReturnConfirmation" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.02, 0.05, 0.07, 0.76)
+
+[node name="Center" type="CenterContainer" parent="ReturnConfirmation"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="ReturnConfirmation/Center"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("PanelStyle")
+
+[node name="Column" type="VBoxContainer" parent="ReturnConfirmation/Center/Panel"]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="ReturnConfirmation/Center/Panel/Column"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "返回主菜单？"
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="ReturnConfirmation/Center/Panel/Column"]
+layout_mode = 2
+text = "返回后可读取已保存的进度。
+上次保存之后的行动会丢失。"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="ReturnConfirmation/Center/Panel/Column"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="CancelReturnButton" type="Button" parent="ReturnConfirmation/Center/Panel/Column/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../ConfirmReturnButton")
+focus_neighbor_top = NodePath("../ConfirmReturnButton")
+focus_neighbor_right = NodePath("../ConfirmReturnButton")
+focus_neighbor_bottom = NodePath("../ConfirmReturnButton")
+focus_next = NodePath("../ConfirmReturnButton")
+focus_previous = NodePath("../ConfirmReturnButton")
+text = "继续探索"
+
+[node name="ConfirmReturnButton" type="Button" parent="ReturnConfirmation/Center/Panel/Column/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../CancelReturnButton")
+focus_neighbor_top = NodePath("../CancelReturnButton")
+focus_neighbor_right = NodePath("../CancelReturnButton")
+focus_neighbor_bottom = NodePath("../CancelReturnButton")
+focus_next = NodePath("../CancelReturnButton")
+focus_previous = NodePath("../CancelReturnButton")
+text = "返回主菜单"
+
+[node name="DeathPanel" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.02, 0.04, 0.05, 0.52)
+
+[node name="DeathArt" type="TextureRect" parent="DeathPanel"]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("12_death")
+expand_mode = 1
+stretch_mode = 6
+texture_filter = 1
+mouse_filter = 2
+
+[node name="Center" type="CenterContainer" parent="DeathPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="DeathPanel/Center"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("PanelStyle")
+
+[node name="Column" type="VBoxContainer" parent="DeathPanel/Center/Panel"]
+custom_minimum_size = Vector2(480, 0)
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="DeathPanel/Center/Panel/Column"]
+layout_mode = 2
+text = "你倒在了岬灯岛"
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="DeathPanel/Center/Panel/Column"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "可从先前的存档继续探索。"
+horizontal_alignment = 1
+
+[node name="DeathLoad" type="Button" parent="DeathPanel/Center/Panel/Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 54)
+text = "读取存档"
+
+[node name="DeathMenuButton" type="Button" parent="DeathPanel/Center/Panel/Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+text = "返回主菜单"
+
+[connection signal="pressed" from="HUD/TopBar/Row/PauseButton" to="." method="set_paused" binds=[true]]
+[connection signal="pressed" from="PausePanel/Center/Panel/Column/ResumeButton" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="PausePanel/Center/Panel/Column/MenuButton" to="." method="_on_menu_pressed"]
+[connection signal="pressed" from="ReturnConfirmation/Center/Panel/Column/Buttons/CancelReturnButton" to="." method="_on_return_canceled"]
+[connection signal="pressed" from="ReturnConfirmation/Center/Panel/Column/Buttons/ConfirmReturnButton" to="." method="_on_return_confirmed"]
+
+[connection signal="pressed" from="DeathPanel/Center/Panel/Column/DeathMenuButton" to="." method="_on_death_menu_pressed"]

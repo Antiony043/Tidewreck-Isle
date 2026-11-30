@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="24" viewBox="0 0 48 24" shape-rendering="crispEdges">
+  <!-- North patrol: oilskin hood, shoulder pack and salvaged iron bar. -->
+  <path fill="#263837" d="M7 3h7v2h2v5h-2v2h3v6h-2v4h-4v-5H9v5H5v-5H3v-6h3V6h1z"/>
+  <path fill="#ad8058" d="M7 3h6v1h2v3H7z"/><path fill="#dba779" d="M9 7h5v3h-4V9H9z"/>
+  <path fill="#5e7672" d="M6 10h5v3h5v4H6z"/><path fill="#c29a55" d="M10 10h3v2h2v2h-3v-2h-2z"/>
+  <path fill="#8b674c" d="M3 10h4v7H3z"/><path fill="#989e92" d="M17 11h2v9h-2z"/>
+  <path fill="#263336" d="M26 12h2v2h3v-2h8v-2h2V5h2v3h2v3h2v3h-3v2h-3v4h-2v-4h-5v3h-2v-4h-3v-1h-3z"/>
+  <path fill="#92795f" d="M31 12h8v-2h3V8h1v3h2v2h-4v2H31z"/>
+  <path fill="#c7ad86" d="M38 13h4v2h-3v2h-1z"/><path fill="#efc25e" d="M43 10h1v1h-1z"/>
+</svg>

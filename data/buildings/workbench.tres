@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BuildingDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/content/building_definition.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/camp/workbench.svg" id="2"]
+
+[resource]
+resource_name = "工作台"
+script = ExtResource("1")
+definition_id = &"b_workbench"
+texture = ExtResource("2")
+materials = {&"wood": 10, &"stone": 4, &"rope": 2}
+duration_game_minutes = 20.0
+footprint = Vector2i(2, 1)
+max_health = 220.0

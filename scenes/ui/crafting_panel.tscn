@@ -1,0 +1,205 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/ui/crafting_panel.gd" id="1"]
+[ext_resource type="Theme" path="res://assets/ui/game_theme.tres" id="2_theme"]
+
+[sub_resource type="StyleBoxFlat" id="Paper"]
+bg_color = Color(0.055, 0.11, 0.12, 1)
+border_width_top = 3
+border_color = Color(0.82, 0.69, 0.45, 1)
+content_margin_left = 20.0
+content_margin_right = 20.0
+content_margin_top = 16.0
+content_margin_bottom = 16.0
+
+[node name="CraftingPanel" type="ColorRect"]
+texture_filter = 1
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.014, 0.038, 0.046, 0.94)
+theme = ExtResource("2_theme")
+script = ExtResource("1")
+
+[node name="Paper" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 22.0
+offset_top = 18.0
+offset_right = -22.0
+offset_bottom = -18.0
+theme_override_styles/panel = SubResource("Paper")
+
+[node name="Column" type="VBoxContainer" parent="Paper"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Heading" type="HBoxContainer" parent="Paper/Column"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Paper/Column/Heading"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "手工制作"
+
+[node name="Close" type="Button" parent="Paper/Column/Heading"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "返回岛上 [C]"
+
+[node name="Body" type="HBoxContainer" parent="Paper/Column"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 22
+
+[node name="Library" type="VBoxContainer" parent="Paper/Column/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.4
+theme_override_constants/separation = 9
+
+[node name="Search" type="LineEdit" parent="Paper/Column/Body/Library"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "搜索配方名称"
+clear_button_enabled = true
+
+[node name="Category" type="OptionButton" parent="Paper/Column/Body/Library"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="OnlyCraftable" type="CheckBox" parent="Paper/Column/Body/Library"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "仅可制作"
+
+[node name="RecipeCount" type="Label" parent="Paper/Column/Body/Library"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "配方目录"
+
+[node name="Recipes" type="ItemList" parent="Paper/Column/Body/Library"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+icon_mode = 0
+fixed_icon_size = Vector2i(56, 56)
+max_text_lines = 3
+same_column_width = true
+theme_override_constants/v_separation = 12
+theme_override_constants/h_separation = 10
+
+[node name="Workspace" type="VBoxContainer" parent="Paper/Column/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.6
+theme_override_constants/separation = 12
+
+[node name="Empty" type="Label" parent="Paper/Column/Body/Workspace"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "没有符合筛选的配方。\n试试清除搜索或切换分类。"
+autowrap_mode = 3
+
+[node name="DetailScroll" type="ScrollContainer" parent="Paper/Column/Body/Workspace"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Details" type="VBoxContainer" parent="Paper/Column/Body/Workspace/DetailScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="ProductIcon" type="TextureRect" parent="Paper/Column/Body/Workspace/DetailScroll/Details"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(88, 88)
+layout_mode = 2
+size_flags_horizontal = 0
+texture_filter = 1
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Output" type="Label" parent="Paper/Column/Body/Workspace/DetailScroll/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.84, 0.62, 1)
+autowrap_mode = 3
+
+[node name="Purpose" type="Label" parent="Paper/Column/Body/Workspace/DetailScroll/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Duration" type="Label" parent="Paper/Column/Body/Workspace/DetailScroll/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Condition" type="Label" parent="Paper/Column/Body/Workspace/DetailScroll/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="IngredientsTitle" type="Label" parent="Paper/Column/Body/Workspace/DetailScroll/Details"]
+layout_mode = 2
+text = "所需材料 · 完成时扣除"
+
+[node name="IngredientRows" type="VBoxContainer" parent="Paper/Column/Body/Workspace/DetailScroll/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Materials" type="Label" parent="Paper/Column/Body/Workspace/DetailScroll/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Pots" type="OptionButton" parent="Paper/Column/Body/Workspace/DetailScroll/Details"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="Targets" type="OptionButton" parent="Paper/Column/Body/Workspace/DetailScroll/Details"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="Notice" type="Label" parent="Paper/Column/Body/Workspace/DetailScroll/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.78, 0.58, 1)
+autowrap_mode = 3
+
+[node name="BatchSummary" type="Label" parent="Paper/Column/Body/Workspace/DetailScroll/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="BatchRow" type="HBoxContainer" parent="Paper/Column/Body/Workspace"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Caption" type="Label" parent="Paper/Column/Body/Workspace/BatchRow"]
+text = "制作批次"
+size_flags_horizontal = 3
+
+[node name="Batches" type="SpinBox" parent="Paper/Column/Body/Workspace/BatchRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 0)
+min_value = 1.0
+max_value = 99.0
+value = 1.0
+
+[node name="Make" type="Button" parent="Paper/Column/Body/Workspace"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "开始制作"

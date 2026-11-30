@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RecipeDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/content/recipe_definition.gd" id="1"]
+
+[resource]
+resource_name = "防雨披"
+script = ExtResource("1")
+definition_id = &"r_cloak"
+materials = {&"cloth": 6, &"resin": 2, &"rope": 1}
+duration_game_minutes = 25.0
+output_definition_id = &"rain_cloak"

@@ -1,0 +1,146 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/ui/settings_panel.gd" id="1_settings"]
+[ext_resource type="Theme" path="res://assets/ui/game_theme.tres" id="2_theme"]
+
+[sub_resource type="StyleBoxFlat" id="Style_panel"]
+bg_color = Color(0.055, 0.11, 0.13, 1)
+content_margin_left = 22.0
+content_margin_top = 18.0
+content_margin_right = 22.0
+content_margin_bottom = 18.0
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.48, 0.56, 0.45, 1)
+
+[node name="SettingsPanel" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_settings")
+
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.01, 0.03, 0.04, 0.94)
+
+[node name="Frame" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = 20.0
+offset_right = -28.0
+offset_bottom = -20.0
+theme_override_styles/panel = SubResource("Style_panel")
+
+[node name="Column" type="VBoxContainer" parent="Frame"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Frame/Column"]
+layout_mode = 2
+text = "设置 · 潮痕孤岛"
+
+[node name="Status" type="Label" parent="Frame/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "应用后保存到本机"
+autowrap_mode = 3
+
+[node name="Categories" type="TabContainer" parent="Frame/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Footer" type="HBoxContainer" parent="Frame/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Defaults" type="Button" parent="Frame/Column/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "恢复默认"
+
+[node name="Cancel" type="Button" parent="Frame/Column/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "取消 / 返回"
+
+[node name="Apply" type="Button" parent="Frame/Column/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "应用"
+
+[node name="DisplayConfirm" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_styles/panel = SubResource("Style_panel")
+
+[node name="Column" type="VBoxContainer" parent="DisplayConfirm"]
+layout_mode = 2
+alignment = 1
+
+[node name="DisplayText" type="Label" parent="DisplayConfirm/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "确认显示设置？"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Keep" type="Button" parent="DisplayConfirm/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "画面正常，保留设置"
+
+[node name="Revert" type="Button" parent="DisplayConfirm/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "还原显示设置"
+
+[node name="Conflict" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_styles/panel = SubResource("Style_panel")
+
+[node name="Column" type="VBoxContainer" parent="Conflict"]
+layout_mode = 2
+alignment = 1
+
+[node name="ConflictText" type="Label" parent="Conflict/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "按键冲突"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Swap" type="Button" parent="Conflict/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "交换相关操作的按键"
+
+[node name="KeepBinding" type="Button" parent="Conflict/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "取消重绑定"

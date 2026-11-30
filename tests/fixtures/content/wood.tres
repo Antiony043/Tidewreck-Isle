@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ItemDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/content/item_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+definition_id = &"wood"
+unit_weight = 0.5
+stack_limit = 20

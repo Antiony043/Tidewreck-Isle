@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/content/enemy_definition.gd" id="1"]
+
+[resource]
+resource_name = "巢卫"
+script = ExtResource("1")
+definition_id = &"e_warden"
+max_health = 240.0
+drops = {&"electronics": 4, &"copper_wire": 4}

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/content/item_definition.gd" id="1"]
+
+[resource]
+resource_name = "砍刀"
+script = ExtResource("1")
+definition_id = &"machete"
+melee_damage = 28.0
+melee_reach_m = 1.2
+melee_stamina = 14.0
+melee_windup_seconds = 0.25
+unit_weight = 1.0
+stack_limit = 1
+max_durability = 100.0

@@ -1,0 +1,14 @@
+/.local/
+/.godot/
+/build/
+/dist/
+__pycache__/
+*.py[cod]
+*.tmp
+*.log
+export_credentials.cfg
+*.keystore
+*.pfx
+*.p12
+.DS_Store
+Thumbs.db

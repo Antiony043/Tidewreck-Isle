@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "source_roots": ["src", "scenes", "data"],
+  "entry_points": [
+    "project.godot",
+    "scenes/app/app_root.tscn",
+    "src/app/app_root.gd",
+    "scenes/session/game_session.tscn",
+    "data/world/island_layout.tres",
+    "data/new_game.tres"
+  ],
+  "modules": [
+    {
+      "id": "core",
+      "status": "implemented",
+      "paths": ["src/core"],
+      "depends_on": []
+    },
+    {
+      "id": "content",
+      "status": "implemented",
+      "paths": ["src/content", "data"],
+      "depends_on": ["core"]
+    },
+    {
+      "id": "app",
+      "status": "implemented",
+      "paths": ["src/app", "scenes/app"],
+      "depends_on": ["ui", "session", "core", "content", "persistence", "world", "enemies"]
+    },
+    {
+      "id": "ui",
+      "status": "implemented",
+      "paths": ["src/ui", "scenes/ui"],
+      "depends_on": ["inventory", "content", "crafting", "quests", "world", "core", "app", "survival"]
+    },
+    {
+      "id": "session",
+      "status": "implemented",
+      "paths": ["src/session", "scenes/session"],
+      "depends_on": ["world", "content", "core", "actors", "interaction", "survival", "inventory", "ui", "crafting", "building", "combat", "enemies", "quests"]
+    },
+    {
+      "id": "world",
+      "status": "implemented",
+      "paths": ["src/world", "scenes/world"],
+      "depends_on": ["core", "content", "navigation"]
+    },
+    {
+      "id": "inventory",
+      "status": "implemented",
+      "paths": ["src/inventory"],
+      "depends_on": ["core", "content"]
+    },
+    {
+      "id": "survival",
+      "status": "implemented",
+      "paths": ["src/survival"],
+      "depends_on": ["core", "content", "inventory"]
+    },
+    {
+      "id": "crafting",
+      "status": "implemented",
+      "paths": ["src/crafting"],
+      "depends_on": ["inventory", "content", "core"]
+    },
+    {
+      "id": "building",
+      "status": "implemented",
+      "paths": ["src/building"],
+      "depends_on": ["inventory", "world", "core", "content", "navigation"]
+    },
+    {
+      "id": "navigation",
+      "status": "implemented",
+      "paths": ["src/navigation"],
+      "depends_on": ["world"]
+    },
+    {
+      "id": "actors",
+      "status": "implemented",
+      "paths": ["src/player", "scenes/player"],
+      "depends_on": ["world", "survival", "core"]
+    },
+    {
+      "id": "combat",
+      "status": "implemented",
+      "paths": ["src/combat"],
+      "depends_on": ["actors", "inventory", "world", "survival", "enemies", "navigation", "content"]
+    },
+    {
+      "id": "quests",
+      "status": "implemented",
+      "paths": ["src/quests"],
+      "depends_on": ["core", "survival", "world"]
+    },
+    {
+      "id": "persistence",
+      "status": "implemented",
+      "paths": ["src/save"],
+      "depends_on": ["session", "world", "building", "combat", "inventory", "core", "content", "survival"]
+    },
+    {
+      "id": "interaction",
+      "status": "implemented",
+      "paths": ["src/interaction"],
+      "depends_on": ["world", "actors", "core"]
+    },
+    {
+      "id": "enemies",
+      "status": "implemented",
+      "paths": ["src/enemies"],
+      "depends_on": ["actors", "world", "navigation", "content", "core", "survival"]
+    }
+  ]
+}

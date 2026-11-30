@@ -1,0 +1,72 @@
+[gd_scene load_steps=2 format=3]
+
+[sub_resource type="StyleBoxFlat" id="Panel"]
+bg_color = Color(0.065, 0.135, 0.145, 1)
+content_margin_left = 28.0
+content_margin_right = 28.0
+content_margin_top = 24.0
+content_margin_bottom = 24.0
+border_width_top = 3
+border_color = Color(0.64, 0.73, 0.60, 1)
+
+[node name="SavePanel" type="ColorRect"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.025, 0.055, 0.065, 0.94)
+process_mode = 3
+
+[node name="Center" type="CenterContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Paper" type="PanelContainer" parent="Center"]
+theme_override_styles/panel = SubResource("Panel")
+
+[node name="Column" type="VBoxContainer" parent="Center/Paper"]
+custom_minimum_size = Vector2(660, 0)
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Center/Paper/Column"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 32
+
+[node name="Slot" type="OptionButton" parent="Center/Paper/Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+
+[node name="Note" type="Label" parent="Center/Paper/Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+autowrap_mode = 3
+theme_override_colors/font_color = Color(0.92, 0.81, 0.59, 1)
+theme_override_font_sizes/font_size = 20
+
+[node name="Row" type="HBoxContainer" parent="Center/Paper/Column"]
+theme_override_constants/separation = 12
+
+[node name="Write" type="Button" parent="Center/Paper/Column/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(132, 50)
+text = "保存到此槽"
+
+[node name="Read" type="Button" parent="Center/Paper/Column/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(132, 50)
+text = "读取此槽"
+
+[node name="Backup" type="Button" parent="Center/Paper/Column/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(132, 50)
+text = "读取备份"
+
+[node name="Back" type="Button" parent="Center/Paper/Column/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 50)
+text = "返回"
+
+[node name="Location" type="Label" parent="Center/Paper/Column"]
+unique_name_in_owner = true
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.66, 0.73, 0.68, 1)

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BuildingDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/content/building_definition.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/camp/lookout.svg" id="2"]
+
+[resource]
+resource_name = "观察台"
+script = ExtResource("1")
+definition_id = &"b_lookout"
+texture = ExtResource("2")
+materials = {&"wood": 16, &"rope": 4, &"scrap": 4}
+duration_game_minutes = 30.0
+footprint = Vector2i(2, 2)
+max_health = 350.0

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BuildingDefinition" load_steps=4 format=3]
+[ext_resource type="Script" path="res://src/content/building_definition.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/camp/hut_floor.svg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/camp/hut_roof.svg" id="3"]
+[resource]
+resource_name = "风雨木屋"
+script = ExtResource("1")
+definition_id = &"b_hut"
+texture = ExtResource("2")
+roof_texture = ExtResource("3")
+required_plan = &"bp_hut"
+materials = {&"wood":40, &"stone":12, &"rope":6, &"cloth":4}
+duration_game_minutes = 60.0
+footprint = Vector2i(6, 6)
+max_health = 600.0
+walkable_floor = Rect2i(1, 1, 4, 4)
+doorway = Array[Vector2i]([Vector2i(2,5), Vector2i(3,5)])
+door_offset = Vector2i(2,6)

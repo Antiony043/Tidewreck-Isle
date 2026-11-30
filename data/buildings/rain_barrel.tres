@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BuildingDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/content/building_definition.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/camp/rain_barrel.svg" id="2"]
+
+[resource]
+resource_name = "集雨桶 / 晒盐桶"
+script = ExtResource("1")
+definition_id = &"b_rain_barrel"
+texture = ExtResource("2")
+visual_frames = 5
+materials = {&"wood": 8, &"cloth": 2, &"rope": 1}
+duration_game_minutes = 15.0
+max_health = 180.0

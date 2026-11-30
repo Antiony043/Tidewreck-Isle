@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="40" viewBox="0 0 160 40" shape-rendering="crispEdges">
+  <!-- Northeast relay tower, green insulated cable and amber beacon. -->
+  <g fill="#263c3d"><path d="M2 36h36v3H2zM10 19h20v16H10zM16 13h7v9h-7zM18 2h3v13h-3z"/><path d="M13 4h2v4h-2zM24 4h2v4h-2z"/></g>
+  <path fill="#718888" d="M11 20h17v3H11zM12 24h15v10H12zM16 12h7v3h-7zM17 9h5v3h-5zM18 4h3v6h-3z"/>
+  <path fill="#b8c9ae" d="M14 25h10v5H14zM17 13h2v6h-2zM21 13h2v6h-2z"/>
+  <path fill="#244a50" d="M15 26h7v3h-7zM3 31h5v5H3z"/><path fill="#efaa5a" d="M18 2h3v3h-3zM24 27h2v2h-2zM5 31h2v2H5z"/>
+  <!-- Village dispatch: roof, open ledgers, missing shutter. -->
+  <g transform="translate(40)"><path fill="#323e38" d="M3 35h34v4H3zM7 15h26v21H7zM4 13h31v5H4z"/><path fill="#a25e43" d="M6 11h26v3H6zM9 8h20v3H9zM12 6h14v2H12z"/><path fill="#bd9972" d="M9 18h21v15H9z"/><path fill="#416063" d="M11 20h9v6h-9zM23 20h6v13h-6z"/><path fill="#e9d8a3" d="M9 28h6v3H9zM16 28h5v4h-5z"/><path fill="#734b37" d="M8 32h14v2H8z"/></g>
+  <!-- Quarry rack with calibration plate and separate tools. -->
+  <g transform="translate(80)"><path fill="#394443" d="M2 36h35v3H2zM6 13h26v4H6zM8 17h3v17H8zM28 16h3v18h-3z"/><path fill="#a17d56" d="M6 25h27v4H6zM8 29h4v7H8zM28 29h4v7h-4z"/><path fill="#9ba69d" d="M12 17h2v7h-2zM18 17h2v6h-2zM25 17h2v7h-2z"/><path fill="#e0ad63" d="M16 24h8v3h-8zM17 23h5v2h-5z"/><path fill="#6b6357" d="M2 33h4v3H2zM33 30h3v5h-3z"/></g>
+  <!-- Marsh monitoring hut with three frequency dials. -->
+  <g transform="translate(120)"><path fill="#293e3f" d="M2 36h35v3H2zM6 13h28v4H6zM8 17h24v16H8zM9 33h3v4H9zM28 33h3v4h-3z"/><path fill="#6b8173" d="M7 11h26v3H7zM11 8h18v3H11zM10 18h20v13H10z"/><path fill="#374d4f" d="M11 21h18v7H11z"/><path fill="#dec88b" d="M13 23h3v3h-3zM19 22h3v3h-3zM25 24h3v3h-3z"/><path fill="#aa784d" d="M11 31h19v3H11zM30 4h2v7h-2z"/></g>
+</svg>

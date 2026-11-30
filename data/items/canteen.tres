@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/content/item_definition.gd" id="1"]
+
+[resource]
+resource_name = "旧水壶"
+script = ExtResource("1")
+definition_id = &"canteen"
+unit_weight = 0.3
+stack_limit = 1
+liquid_capacity_l = 1.0

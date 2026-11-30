@@ -1,0 +1,137 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/session/camp_controls.gd" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="Paper"]
+bg_color = Color(0.07, 0.14, 0.15, 1)
+border_width_top = 3
+border_color = Color(0.82, 0.69, 0.45, 1)
+content_margin_left = 28.0
+content_margin_right = 28.0
+content_margin_top = 24.0
+content_margin_bottom = 24.0
+
+[node name="CampControls" type="ColorRect"]
+texture_filter = 1
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.014, 0.038, 0.046, 0.82)
+script = ExtResource("1")
+
+[node name="Center" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 18
+
+[node name="Paper" type="PanelContainer" parent="Center"]
+theme_override_styles/panel = SubResource("Paper")
+
+[node name="Column" type="VBoxContainer" parent="Center/Paper"]
+theme_override_constants/separation = 18
+
+[node name="Header" type="HBoxContainer" parent="Center/Paper/Column"]
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="Center/Paper/Column/Header"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+text = "营地建造"
+autowrap_mode = 3
+
+[node name="Back" type="Button" parent="Center/Paper/Column/Header"]
+unique_name_in_owner = true
+text = "返回岛上  [Esc]"
+
+[node name="Maintenance" type="Button" parent="Center/Paper/Column/Header"]
+unique_name_in_owner = true
+visible = false
+text = "维护设施"
+
+[node name="Summary" type="HBoxContainer" parent="Center/Paper/Column"]
+theme_override_constants/separation = 18
+
+[node name="Preview" type="TextureRect" parent="Center/Paper/Column/Summary"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(80, 80)
+texture_filter = 1
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heading" type="Label" parent="Center/Paper/Column/Summary"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.94, 0.84, 0.62, 1)
+text = "篝火　1 × 1 米　·　施工 5 分钟"
+autowrap_mode = 3
+
+[node name="CampScroll" type="ScrollContainer" parent="Center/Paper/Column"]
+unique_name_in_owner = true
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Items" type="VBoxContainer" parent="Center/Paper/Column/CampScroll"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 18
+
+[node name="BuildingChoice" type="OptionButton" parent="Center/Paper/Column/CampScroll/Items"]
+unique_name_in_owner = true
+visible = false
+theme_override_constants/icon_max_width = 48
+
+[node name="Stock" type="Label" parent="Center/Paper/Column/CampScroll/Items"]
+unique_name_in_owner = true
+autowrap_mode = 3
+
+[node name="Requirement" type="Label" parent="Center/Paper/Column/CampScroll/Items"]
+unique_name_in_owner = true
+visible = false
+theme_override_colors/font_color = Color(0.94, 0.84, 0.62, 1)
+autowrap_mode = 3
+
+[node name="Plots" type="VBoxContainer" parent="Center/Paper/Column/CampScroll/Items"]
+unique_name_in_owner = true
+visible = false
+theme_override_constants/separation = 5
+
+[node name="Drill" type="Button" parent="Center/Paper/Column/CampScroll/Items"]
+unique_name_in_owner = true
+visible = false
+text = "钻木取火　·　10 分钟"
+autowrap_mode = 3
+
+[node name="SignalFire" type="Button" parent="Center/Paper/Column/CampScroll/Items"]
+unique_name_in_owner = true
+visible = false
+text = "发出信号"
+
+[node name="Board" type="Button" parent="Center/Paper/Column/CampScroll/Items"]
+unique_name_in_owner = true
+visible = false
+text = "登艇离岛　·　3 秒"
+
+[node name="Stay" type="Button" parent="Center/Paper/Column/CampScroll/Items"]
+unique_name_in_owner = true
+visible = false
+text = "留在岛上，让船先走"
+
+[node name="PrimaryActions" type="VBoxContainer" parent="Center/Paper/Column"]
+theme_override_constants/separation = 12
+
+[node name="Kitchen" type="Button" parent="Center/Paper/Column/PrimaryActions"]
+unique_name_in_owner = true
+visible = false
+text = "进入炊煮　·　烹饪 / 烧水 / 烧陶"
+
+[node name="ChooseFire" type="Button" parent="Center/Paper/Column/PrimaryActions"]
+unique_name_in_owner = true
+text = "选择位置"

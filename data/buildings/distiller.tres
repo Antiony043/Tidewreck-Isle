@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BuildingDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/content/building_definition.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/camp/distiller.svg" id="2"]
+
+[resource]
+resource_name = "蒸馏器"
+script = ExtResource("1")
+definition_id = &"b_distiller"
+texture = ExtResource("2")
+visual_frames = 4
+required_plan = &"bp_distiller"
+materials = {&"scrap": 8, &"stone": 6, &"copper_wire": 2}
+duration_game_minutes = 30.0
+footprint = Vector2i(2, 1)
+max_health = 220.0

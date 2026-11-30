@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "godot": {
+    "version": "4.7.2",
+    "reported_version": "4.7.2.stable.official.ed1daf0bf",
+    "editor_url": "https://downloads.godotengine.org/?version=4.7.2&flavor=stable&slug=win64.exe.zip&platform=windows.64",
+    "editor_sha256": "731980f9608d61333e5baf54a2ef17210acc7a538446c0cb9969f002aca1e953",
+    "templates_url": "https://downloads.godotengine.org/?version=4.7.2&flavor=stable&slug=export_templates.tpz&platform=templates",
+    "templates_sha256": "f298490b8d44d934be425a5a65a51bf15f422428b229a06a6e11d9ffea248011",
+    "checksum_source": "https://github.com/godotengine/godot-builds/releases/expanded_assets/4.7.2-stable"
+  },
+  "gut": {
+    "version": "9.7.1",
+    "tag": "v9.7.1",
+    "commit": "aeb5d4f3f7f0a6c9b5e178876d6c99b791fda605",
+    "archive_url": "https://github.com/bitwes/Gut/archive/refs/tags/v9.7.1.zip",
+    "archive_sha256": "14969aa46adc84aa08cdd21b9f6d1a64addd92ae60b36f02d0521ed305aa4086",
+    "checksum_source": "Recorded from official tag archive; ZIP comment matches tag commit"
+  },
+  "gdtoolkit": {
+    "version": "4.5.0"
+  }
+}

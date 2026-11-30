@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BuildingDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/content/building_definition.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/camp/medical_cot.svg" id="2"]
+
+[resource]
+resource_name = "休养床"
+script = ExtResource("1")
+definition_id = &"b_medical_cot"
+texture = ExtResource("2")
+materials = {&"wood": 8, &"cloth": 6, &"hide": 1}
+duration_game_minutes = 20.0
+footprint = Vector2i(2, 1)
+max_health = 180.0

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/content/item_definition.gd" id="1"]
+
+[resource]
+resource_name = "皮甲"
+script = ExtResource("1")
+definition_id = &"hide_vest"
+unit_weight = 2.5
+stack_limit = 1
+max_durability = 120.0
+equipment_slot = &"body"
+armor = 0.25

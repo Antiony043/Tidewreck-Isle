@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/content/item_definition.gd" id="1"]
+
+[resource]
+resource_name = "蓄电组"
+script = ExtResource("1")
+definition_id = &"battery_pack"
+unit_weight = 3
+stack_limit = 1

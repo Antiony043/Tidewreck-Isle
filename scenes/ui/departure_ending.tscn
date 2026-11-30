@@ -1,0 +1,83 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/ui/departure_ending.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/ending_records.svg" id="2_records"]
+[ext_resource type="Texture2D" path="res://assets/ui/ending_rescue.svg" id="3_rescue"]
+
+[node name="Ending" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1")
+
+[node name="Backdrop" type="TextureRect" parent="."]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_records")
+expand_mode = 1
+stretch_mode = 6
+texture_filter = 1
+mouse_filter = 2
+
+[node name="Shade" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.02, 0.06, 0.07, 0.48)
+mouse_filter = 2
+
+[node name="Text" type="VBoxContainer" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.43
+anchor_bottom = 0.43
+offset_left = -464.0
+offset_right = 464.0
+theme_override_constants/separation = 13
+
+[node name="Title" type="Label" parent="Text"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(0.98, 0.84, 0.65, 1)
+theme_override_font_sizes/font_size = 40
+
+[node name="Story" type="Label" parent="Text"]
+unique_name_in_owner = true
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 23
+
+[node name="Stats" type="Label" parent="Text"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(0.65, 0.82, 0.77, 1)
+theme_override_font_sizes/font_size = 22
+
+[node name="Credits" type="Label" parent="Text"]
+theme_override_colors/font_color = Color(0.72, 0.76, 0.72, 1)
+theme_override_font_sizes/font_size = 17
+text = "独立制作　潮痕孤岛项目　·　像素绘制与音效　项目原创\n引擎　Godot Engine 及贡献者（MIT）　·　字体　Noto Sans SC（SIL OFL 1.1）"
+
+[node name="Actions" type="HBoxContainer" parent="Text"]
+theme_override_constants/separation = 18
+
+[node name="Return" type="Button" parent="Text/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 48)
+text = "读取离岛前存档"
+
+[node name="Menu" type="Button" parent="Text/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 48)
+text = "返回主菜单"
+
+[node name="Hint" type="Label" parent="Text"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 17
+text = "岛上的最后一刻已保存在「离岛前」。"
+
+[node name="Horn" type="AudioStreamPlayer" parent="."]
+volume_db = -11.0

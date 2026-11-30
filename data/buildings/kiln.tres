@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BuildingDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/content/building_definition.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/camp/kiln.svg" id="2"]
+
+[resource]
+resource_name = "炭窑"
+script = ExtResource("1")
+definition_id = &"b_kiln"
+texture = ExtResource("2")
+visual_frames = 4
+materials = {&"stone": 16, &"clay": 6, &"scrap": 2}
+duration_game_minutes = 30.0
+footprint = Vector2i(2, 2)
+max_health = 320.0

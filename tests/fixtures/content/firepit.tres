@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BuildingDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/content/building_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+definition_id = &"b_firepit"
+materials = {&"wood": 4, &"stone": 6}
+duration_game_minutes = 5.0
+footprint = Vector2i(1, 1)
+max_health = 180.0

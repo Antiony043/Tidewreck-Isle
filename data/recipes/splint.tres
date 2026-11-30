@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RecipeDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/content/recipe_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+definition_id = &"r_splint"
+materials = {&"wood": 2, &"cloth": 1}
+output_definition_id = &"splint"
+output_quantity = 1
+duration_game_minutes = 5.0
