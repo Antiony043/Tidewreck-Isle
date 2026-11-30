@@ -2,6 +2,7 @@
   <img src="assets/ui/title_island.svg" alt="Tidewreck Isle" width="360" />
   <h1>Tidewreck Isle</h1>
   <p><a href="README.md">简体中文</a> | English</p>
+  <p>Author: <a href="https://github.com/Antiony043">Antiony043</a></p>
   <p>
     <img src="https://img.shields.io/badge/version-0.1.0-blue" alt="version" />
     <img src="https://img.shields.io/badge/license-AGPL--3.0--only-green" alt="license" />
@@ -109,7 +110,7 @@ This snapshot covers the playable opening survival loop, exploration, workstatio
 
 ## License
 
-Copyright (C) 2026 Tidewreck Isle contributors.
+Copyright (C) 2026 [Antiony043](https://github.com/Antiony043).
 
 Original project code and original art are licensed under the [GNU Affero General Public License v3.0 only](LICENSE) (`AGPL-3.0-only`). You may use, modify, and distribute the project under that license; if you make a modified version available over a network, AGPL requires you to offer its corresponding source to users.
 

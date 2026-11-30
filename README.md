@@ -2,6 +2,7 @@
   <img src="assets/ui/title_island.svg" alt="Tidewreck Isle" width="360" />
   <h1>Tidewreck Isle / 潮痕孤岛</h1>
   <p>简体中文 | <a href="README_EN.md">English</a></p>
+  <p>作者：<a href="https://github.com/Antiony043">Antiony043</a></p>
   <p>
     <img src="https://img.shields.io/badge/version-0.1.0-blue" alt="version" />
     <img src="https://img.shields.io/badge/license-AGPL--3.0--only-green" alt="license" />
@@ -109,7 +110,7 @@ tools/     固定工具链、检查、导出与公开快照脚本
 
 ## 许可
 
-Copyright (C) 2026 Tidewreck Isle contributors。
+Copyright (C) 2026 [Antiony043](https://github.com/Antiony043)。
 
 本项目自有代码与原创素材采用 [GNU Affero General Public License v3.0 only](LICENSE)（`AGPL-3.0-only`）。你可以依照该许可证使用、修改和分发本项目；通过网络提供修改版时，需按 AGPL 的要求向用户提供对应源码。
 
